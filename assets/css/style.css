@@ -278,6 +278,36 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .back-link { padding: 24px 0 44px; font-size: 15px; }
 
+/* ---------- 현재 위치(빵가루) ---------- */
+
+.crumbs {
+  padding: 20px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+.crumbs a { color: var(--ink-muted); }
+
+.crumbs a:hover { color: var(--accent); }
+
+.crumbs .crumb-sep {
+  margin: 0 7px;
+  color: var(--line);
+}
+
+.crumbs [aria-current="page"] {
+  color: var(--ink-soft);
+  display: inline-block;
+  max-width: 34ch;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wrap > .crumbs { padding-top: 22px; }
+
 /* ---------- 글 본문 ---------- */
 
 .post { max-width: var(--prose); padding-bottom: 40px; }

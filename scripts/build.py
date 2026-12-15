@@ -88,6 +88,96 @@ def slugify(text: str) -> str:
     return re.sub(r"-{2,}", "-", text).strip("-")
 
 
+# ---------------------------------------------------------------- SEO 조각
+
+MIME = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
+        ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml"}
+
+
+def image_size(rel_path: str) -> tuple[int, int] | None:
+    """og:image:width/height 와 구조화 데이터의 logo 크기를 위해 실제 픽셀을 읽는다.
+    Pillow 가 없으면 None 을 돌려주고 해당 태그만 생략한다."""
+    if not rel_path:
+        return None
+    try:
+        from PIL import Image
+    except Exception:
+        return None
+    try:
+        with Image.open(ROOT / rel_path.lstrip("/")) as im:
+            return im.size
+    except Exception:
+        return None
+
+
+def jsonld(data: dict) -> str:
+    raw = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return ('<script type="application/ld+json">'
+            + raw.replace("</", "<\\/") + "</script>\n")
+
+
+def person_node(site: dict) -> dict:
+    node = {
+        "@type": "Person",
+        "@id": f"{site['base_url']}/#person",
+        "name": site.get("author") or site["title"],
+        "url": f"{site['base_url']}/about.html",
+        "description": site["tagline"],
+    }
+    if site.get("github"):
+        node["sameAs"] = [f"https://github.com/{site['github']}"]
+    return node
+
+
+def publisher_node(site: dict) -> dict:
+    """Article 계열 구조화 데이터의 publisher. Google 은 logo 가 있어야 리치 결과를 준다."""
+    node = {k: v for k, v in person_node(site).items() if k != "@id"}
+    rel = (site.get("logo") or "assets/images/logo.png").lstrip("/")
+    logo = {"@type": "ImageObject", "url": f"{site['base_url']}/{rel}"}
+    size = image_size(rel)
+    if size:
+        logo["width"], logo["height"] = size
+    node["logo"] = logo
+    return node
+
+
+def website_node(site: dict) -> dict:
+    return {
+        "@type": "WebSite",
+        "@id": f"{site['base_url']}/#website",
+        "url": f"{site['base_url']}/",
+        "name": site["title"],
+        "alternateName": site["tagline"],
+        "description": site["description"],
+        "inLanguage": site["lang"],
+        "publisher": {"@id": f"{site['base_url']}/#person"},
+    }
+
+
+def breadcrumb_node(site: dict, trail: list[tuple[str, str]]) -> dict:
+    return {
+        "@type": "BreadcrumbList",
+        "@id": f"{site['base_url']}{trail[-1][1]}#breadcrumb",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": name,
+             "item": f"{site['base_url']}{path}"}
+            for i, (name, path) in enumerate(trail, start=1)
+        ],
+    }
+
+
+def crumbs_html(trail: list[tuple[str, str]]) -> str:
+    """보이는 경로 안내. BreadcrumbList 구조화 데이터와 같은 순서로 만든다."""
+    items = []
+    for i, (name, path) in enumerate(trail):
+        if i == len(trail) - 1:
+            items.append(f'<span aria-current="page">{e(name)}</span>')
+        else:
+            items.append(f'<a href="{e(path)}">{e(name)}</a>')
+    sep = '<span class="crumb-sep" aria-hidden="true">/</span>'
+    return (f'<nav class="crumbs" aria-label="현재 위치">{sep.join(items)}</nav>'
+            if len(trail) > 1 else "")
+
 # ---------------------------------------------------------------- frontmatter
 
 
@@ -352,37 +442,86 @@ def load_posts(category_slugs: dict | None = None) -> list[dict]:
 
 
 def head(site: dict, *, title: str, description: str, canonical: str,
-         image: str = "", page_type: str = "website", extra: str = "") -> str:
-    og_image = image or f"{site['base_url']}/assets/images/og-default.jpg"
+         image: str = "", page_type: str = "website", extra: str = "",
+         og_title: str = "", og_description: str = "", image_alt: str = "",
+         article: dict | None = None,
+         robots: str = "index,follow,max-image-preview:large") -> str:
+    page_url = site["base_url"] + canonical
+    rel_image = (image or "assets/images/og-default.jpg").lstrip("/")
+    og_image = f"{site['base_url']}/{rel_image}"
+    og_title = og_title or title
+    og_description = og_description or description
+
+    lines = [
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        f'<title>{e(title)}</title>',
+        f'<meta name="description" content="{e(description)}">',
+        f'<meta name="robots" content="{e(robots)}">',
+        f'<link rel="canonical" href="{e(page_url)}">',
+    ]
+    if site.get("author"):
+        lines.append(f'<meta name="author" content="{e(site["author"])}">')
+    # 검색엔진 소유확인 태그. content/site.json 에 값이 있을 때만 나간다.
+    for name, key in (("google-site-verification", "google_site_verification"),
+                      ("naver-site-verification", "naver_site_verification"),
+                      ("msvalidate.01", "bing_site_verification")):
+        if site.get(key):
+            lines.append(f'<meta name="{name}" content="{e(site[key])}">')
+
+    lines += [
+        f'<meta property="og:type" content="{e(page_type)}">',
+        f'<meta property="og:site_name" content="{e(site["title"])}">',
+        f'<meta property="og:title" content="{e(og_title)}">',
+        f'<meta property="og:description" content="{e(og_description)}">',
+        f'<meta property="og:url" content="{e(page_url)}">',
+        f'<meta property="og:image" content="{e(og_image)}">',
+    ]
+    suffix = Path(rel_image).suffix.lower()
+    if suffix in MIME:
+        lines.append(f'<meta property="og:image:type" content="{MIME[suffix]}">')
+    size = image_size(rel_image)
+    if size:
+        lines.append(f'<meta property="og:image:width" content="{size[0]}">')
+        lines.append(f'<meta property="og:image:height" content="{size[1]}">')
+    lines += [
+        f'<meta property="og:image:alt" content="{e(image_alt or og_title)}">',
+        '<meta property="og:locale" content="ko_KR">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{e(og_title)}">',
+        f'<meta name="twitter:description" content="{e(og_description)}">',
+        f'<meta name="twitter:image" content="{e(og_image)}">',
+    ]
+    if article:
+        if article.get("published"):
+            lines.append(f'<meta property="article:published_time" '
+                         f'content="{e(article["published"])}">')
+        if article.get("modified"):
+            lines.append(f'<meta property="article:modified_time" '
+                         f'content="{e(article["modified"])}">')
+        if article.get("section"):
+            lines.append(f'<meta property="article:section" content="{e(article["section"])}">')
+        for tag in article.get("tags") or []:
+            lines.append(f'<meta property="article:tag" content="{e(tag)}">')
+    lines += [
+        '<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">',
+        '<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">',
+        '<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">',
+        f'<link rel="alternate" type="application/rss+xml" '
+        f'title="{e(site["title"])} RSS" href="/rss.xml">',
+        '<link rel="stylesheet" href="/assets/css/style.css">',
+    ]
     ads = ""
     if site.get("adsense_client"):
-        ads = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={e(site["adsense_client"])}" crossorigin="anonymous"></script>\n'
-    return f"""<!DOCTYPE html>
-<html lang="{e(site['lang'])}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>
-<meta name="description" content="{e(description)}">
-<link rel="canonical" href="{e(site['base_url'] + canonical)}">
-<meta property="og:type" content="{e(page_type)}">
-<meta property="og:site_name" content="{e(site['title'])}">
-<meta property="og:title" content="{e(title)}">
-<meta property="og:description" content="{e(description)}">
-<meta property="og:url" content="{e(site['base_url'] + canonical)}">
-<meta property="og:image" content="{e(og_image)}">
-<meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="{e(site['title'])} RSS" href="/rss.xml">
-<link rel="stylesheet" href="/assets/css/style.css">
-{ads}{extra}</head>
-<body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="site-header">
+        ads = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/'
+               f'adsbygoogle.js?client={e(site["adsense_client"])}" '
+               'crossorigin="anonymous"></script>\n')
+    return ("<!DOCTYPE html>\n"
+            f'<html lang="{e(site["lang"])}">\n<head>\n'
+            + "\n".join(lines) + "\n"
+            + ads + extra + "</head>\n<body>\n"
+            + '<a class="skip" href="#main">본문으로 건너뛰기</a>\n'
+            + f"""<header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/">
       <span class="brand-mark" aria-hidden="true"></span>
@@ -396,7 +535,7 @@ def head(site: dict, *, title: str, description: str, canonical: str,
     </nav>
   </div>
 </header>
-"""
+""")
 
 
 def foot(site: dict) -> str:
@@ -469,9 +608,32 @@ def render_index(site: dict, posts: list[dict]) -> None:
         if prev_link or next_link:
             pager = f'<nav class="pager" aria-label="글 목록 페이지">{prev_link}{next_link}</nav>'
 
+        ld = ""
+        if idx == 1:
+            ld = jsonld({"@context": "https://schema.org", "@graph": [
+                website_node(site),
+                person_node(site),
+                {
+                    "@type": "Blog",
+                    "@id": f"{site['base_url']}/#blog",
+                    "name": site["title"],
+                    "url": f"{site['base_url']}/",
+                    "description": site["description"],
+                    "inLanguage": site["lang"],
+                    "isPartOf": {"@id": f"{site['base_url']}/#website"},
+                    "publisher": {"@id": f"{site['base_url']}/#person"},
+                    "blogPost": [
+                        {"@type": "BlogPosting", "headline": p["title"],
+                         "url": site["base_url"] + p["url"],
+                         "datePublished": p["date"].isoformat()}
+                        for p in chunk
+                    ],
+                },
+            ]})
+
         page = (
             head(site, title=page_title, description=site["description"],
-                 canonical=canonical)
+                 canonical=canonical, extra=ld)
             + '<main id="main">\n'
             + f'<div class="wrap">\n{hero}\n'
             + f'<section class="{list_class}" aria-label="글 목록">\n{listing}\n</section>\n'
@@ -498,22 +660,49 @@ def render_post(site: dict, post: dict, prev_post: dict | None, next_post: dict 
     updated = ""
     if post["updated"] and post["updated"] != post["date"].strftime("%Y-%m-%d"):
         updated = f' · <span>고침 {e(post["updated"])}</span>'
-    jsonld = {
-        "@context": "https://schema.org",
+
+    # 고친 날이 frontmatter 에 있으면 dateModified 에 반영한다.
+    modified = post["date"]
+    if post["updated"]:
+        try:
+            modified = datetime.strptime(post["updated"], "%Y-%m-%d").replace(tzinfo=KST)
+        except ValueError:
+            modified = post["date"]
+
+    trail = [("홈", "/")]
+    if post["category"]:
+        trail.append((post["category"], f"/category/{post['category_slug']}/"))
+    trail.append((post["title"], post["url"]))
+
+    article_node = {
         "@type": "BlogPosting",
+        "@id": f"{site['base_url']}{post['url']}#article",
         "headline": post["title"],
         "description": post["excerpt"],
         "datePublished": post["date"].isoformat(),
-        "dateModified": post["date"].isoformat(),
+        "dateModified": modified.isoformat(),
         "inLanguage": site["lang"],
-        "mainEntityOfPage": site["base_url"] + post["url"],
-        "author": {"@type": "Person", "name": site.get("author") or site["title"]},
-        "publisher": {"@type": "Person", "name": site.get("author") or site["title"]},
+        "url": site["base_url"] + post["url"],
+        "mainEntityOfPage": {"@type": "WebPage", "@id": site["base_url"] + post["url"]},
+        "author": person_node(site),
+        "publisher": publisher_node(site),
+        "isPartOf": {"@type": "Blog", "@id": f"{site['base_url']}/#blog",
+                     "name": site["title"], "url": f"{site['base_url']}/"},
     }
+    if post["category"]:
+        article_node["articleSection"] = post["category"]
+    if post["tags"]:
+        article_node["keywords"] = ", ".join(post["tags"])
     if post["image"]:
-        jsonld["image"] = f"{site['base_url']}/{post['image']}"
-    extra = ('<script type="application/ld+json">'
-             + json.dumps(jsonld, ensure_ascii=False) + "</script>\n")
+        rel = post["image"].lstrip("/")
+        img = {"@type": "ImageObject", "url": f"{site['base_url']}/{rel}"}
+        size = image_size(rel)
+        if size:
+            img["width"], img["height"] = size
+        article_node["image"] = img
+    extra = jsonld({"@context": "https://schema.org",
+                    "@graph": [website_node(site), person_node(site),
+                               article_node, breadcrumb_node(site, trail)]})
 
     nav = ""
     links = []
@@ -529,9 +718,14 @@ def render_post(site: dict, post: dict, prev_post: dict | None, next_post: dict 
     page = (
         head(site, title=f"{post['title']} · {site['title']}", description=post["excerpt"],
              canonical=post["url"], page_type="article",
-             image=f"{site['base_url']}/{post['image']}" if post["image"] else "",
+             image=post["image"], image_alt=post["image_alt"],
+             og_title=post["title"], og_description=post["excerpt"],
+             article={"published": post["date"].isoformat(),
+                      "modified": modified.isoformat(),
+                      "section": post["category"], "tags": post["tags"]},
              extra=extra)
         + '<main id="main">\n<article class="wrap post">\n'
+        + crumbs_html(trail)
         + f'<header class="post-head">\n'
         + f'<div class="card-meta"><time datetime="{post["date"].date().isoformat()}">{post["date"].strftime("%Y년 %m월 %d일")}</time>{chip}<span class="dot">·</span><span>{post["read_min"]}분 읽기</span>{updated}</div>\n'
         + f'<h1 class="post-title">{e(post["title"])}</h1>\n'
@@ -557,10 +751,33 @@ def render_categories(site: dict, posts: list[dict]) -> list[str]:
         listing = "\n".join(post_card(p) for p in items)
         list_class = "post-list single" if len(items) == 1 else "post-list"
         desc = f"{name} 카테고리 글 {len(items)}개. {site['tagline']}"
+        trail = [("홈", "/"), (name, f"/category/{slug}/")]
+        ld = jsonld({"@context": "https://schema.org", "@graph": [
+            website_node(site),
+            person_node(site),
+            {
+                "@type": "CollectionPage",
+                "@id": f"{site['base_url']}/category/{slug}/#page",
+                "url": f"{site['base_url']}/category/{slug}/",
+                "name": f"{name} · {site['title']}",
+                "description": desc,
+                "inLanguage": site["lang"],
+                "isPartOf": {"@id": f"{site['base_url']}/#website"},
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": i,
+                         "url": site["base_url"] + p["url"], "name": p["title"]}
+                        for i, p in enumerate(items, start=1)],
+                },
+            },
+            breadcrumb_node(site, trail),
+        ]})
         page = (
             head(site, title=f"{name} · {site['title']}", description=desc,
-                 canonical=f"/category/{slug}/")
+                 canonical=f"/category/{slug}/", extra=ld)
             + '<main id="main">\n<div class="wrap">\n'
+            + crumbs_html(trail)
             + f'<section class="hero hero-compact"><p class="hero-kicker">카테고리</p>'
               f'<h1 class="hero-title">{e(name)}</h1><p class="hero-desc">글 {len(items)}개</p></section>\n'
             + f'<section class="{list_class}">\n{listing}\n</section>\n'
@@ -572,11 +789,32 @@ def render_categories(site: dict, posts: list[dict]) -> list[str]:
 
 
 def simple_page(site: dict, *, path: str, title: str, description: str,
-                heading: str, kicker: str, body: str) -> None:
+                heading: str, kicker: str, body: str,
+                schema_type: str = "WebPage") -> None:
+    page_url = f"{site['base_url']}{path}"
+    trail = [("홈", "/"), (heading, path)]
+    ld = jsonld({"@context": "https://schema.org", "@graph": [
+        website_node(site),
+        person_node(site),
+        {
+            "@type": schema_type,
+            "@id": f"{page_url}#page",
+            "url": page_url,
+            "name": f"{title} · {site['title']}",
+            "description": description,
+            "inLanguage": site["lang"],
+            "isPartOf": {"@id": f"{site['base_url']}/#website"},
+            "publisher": {"@id": f"{site['base_url']}/#person"},
+        },
+        breadcrumb_node(site, trail),
+    ]})
     page = (
-        head(site, title=f"{title} · {site['title']}", description=description, canonical=path)
+        head(site, title=f"{title} · {site['title']}", description=description,
+             canonical=path, extra=ld)
         + '<main id="main">\n<div class="wrap">\n'
-        + f'<article class="page">\n<header class="post-head"><p class="hero-kicker">{e(kicker)}</p>'
+        + f'<article class="page">\n'
+        + crumbs_html(trail)
+        + f'<header class="post-head"><p class="hero-kicker">{e(kicker)}</p>'
           f'<h1 class="post-title">{e(heading)}</h1></header>\n'
         + f'<div class="prose">\n{md_to_html(body)}\n</div>\n</article>\n</div>\n</main>\n'
         + foot(site)
@@ -608,7 +846,8 @@ def render_about(site: dict) -> None:
 """
     simple_page(site, path="/about.html", title="소개",
                 description=f"{site['title']} 소개 — AI·업무자동화·IT 실무 활용 기록",
-                heading="블로그 소개", kicker="About", body=body)
+                heading="블로그 소개", kicker="About", body=body,
+                schema_type="AboutPage")
 
 
 def render_privacy(site: dict) -> None:
@@ -722,7 +961,8 @@ def render_contact(site: dict) -> None:
 def render_404(site: dict) -> None:
     page = (
         head(site, title=f"페이지를 찾을 수 없습니다 · {site['title']}",
-             description="요청한 페이지가 없습니다.", canonical="/404.html")
+             description="요청한 페이지가 없습니다.", canonical="/404.html",
+             robots="noindex,follow")
         + """<main id="main">
 <div class="wrap">
   <section class="hero hero-compact">
@@ -742,18 +982,36 @@ def render_404(site: dict) -> None:
 def render_feeds(site: dict, posts: list[dict]) -> None:
     write(ROOT / "robots.txt",
           "User-agent: *\nAllow: /\n\n"
+          "User-agent: Googlebot\nAllow: /\n\n"
+          "User-agent: Yeti\nAllow: /\n\n"      # 네이버 검색 로봇
+          "User-agent: Daum\nAllow: /\n\n"
           f"Sitemap: {site['base_url']}/sitemap.xml\n")
 
-    urls = ["/", "/about.html", "/privacy.html", "/contact.html"]
+    today = date.today().isoformat()
+
+    def modified_of(post: dict) -> str:
+        return post["updated"] or post["date"].date().isoformat()
+
+    entries: list[tuple[str, str]] = [
+        ("/", posts[0]["date"].date().isoformat()),
+        ("/about.html", today),
+        ("/privacy.html", today),
+        ("/contact.html", today),
+    ]
     for post in posts:
-        urls.append(post["url"])
-    cats = sorted({(p["category"], p["category_slug"]) for p in posts if p["category"]})
-    for _, slug in cats:
-        urls.append(f"/category/{slug}/")
-    items = []
-    for path in urls:
-        loc = site["base_url"] + path
-        items.append(f"  <url><loc>{e(loc)}</loc></url>")
+        entries.append((post["url"], modified_of(post)))
+    cat_last: dict[str, str] = {}
+    for post in posts:
+        if not post["category"]:
+            continue
+        slug = post["category_slug"]
+        stamp = modified_of(post)
+        if slug not in cat_last or stamp > cat_last[slug]:
+            cat_last[slug] = stamp
+    for slug, stamp in sorted(cat_last.items()):
+        entries.append((f"/category/{slug}/", stamp))
+    items = [f"  <url><loc>{e(site['base_url'] + path)}</loc>"
+             f"<lastmod>{stamp}</lastmod></url>" for path, stamp in entries]
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                + "\n".join(items) + "\n</urlset>\n")
