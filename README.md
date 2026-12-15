@@ -56,16 +56,22 @@ python3 scripts/build.py          # 빌드
 python3 scripts/build.py --check  # 파일을 쓰지 않고 검증만
 ```
 
-4. 올린다.
+4. 올린다. (빌드 + 커밋 + 푸시 한 번에)
 
 ```bash
-git add -A && git commit -m "post: 글 제목" && git push origin main
+./scripts/publish.sh "post: 글 제목"
 ```
 
 ## 이미지 규칙
 
 - 파일 이름은 내용을 설명하는 영문 케밥 표기 (`repeat-work-automation-workflow.webp`). `img1.png` 금지.
 - 폭 1600px 이하 WebP, 100KB 안쪽을 권장. 목록용 썸네일은 `-thumb.webp` 로 760px.
+- 생성한 원본(PNG/JPG)은 아래 스크립트로 규격에 맞춰 줄인다. 본 이미지와 썸네일이 함께 만들어진다.
+
+```bash
+python3 scripts/prepare-image.py <원본.png> <슬러그>
+# -> assets/images/<슬러그>.webp, assets/images/<슬러그>-thumb.webp
+```
 - 모든 이미지에 `alt` 를 넣는다. frontmatter의 `image_alt` 가 본문 상단 이미지에 들어간다.
 
 ## 배포
