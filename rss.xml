@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>건섭의 실무 노트</title>
+  <link>https://gunship93.github.io/</link>
+  <description>AI 도구와 업무 자동화를 실제 업무에 붙여 본 과정을 숫자와 함께 적습니다. 잘 된 것보다 안 된 이유를 자세히.</description>
+  <language>ko</language>
+  <atom:link href="https://gunship93.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+  <lastBuildDate>Tue, 15 Dec 2026 16:20:00 +0900</lastBuildDate>
+  <item>
+    <title>반복 업무 자동화, 도구는 마지막에 골랐습니다 — 3주 기록</title>
+    <link>https://gunship93.github.io/posts/repeat-work-automation-order/</link>
+    <guid isPermaLink="true">https://gunship93.github.io/posts/repeat-work-automation-order/</guid>
+    <pubDate>Tue, 15 Dec 2026 16:20:00 +0900</pubDate>
+    <category>업무자동화</category>
+    <description>매주 같은 시간에 같은 형식으로 만들던 자료가 있었습니다. 도구를 먼저 찾는 대신 3주 동안 &#x27;무엇을 지울지&#x27;부터 정리했고, 그 결과 한 주에 2시간 40분 걸리던 일이 35분이 됐습니다. 실제로 쓴 순서와 잰 숫자, 그리고 끝까지 AI에 맡기지 않은 일을 적었습니다.</description>
+  </item>
+</channel>
+</rss>

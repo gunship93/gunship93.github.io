@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="건섭의 실무 노트">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f5fd6"/>
+      <stop offset="0.55" stop-color="#7aa7ff"/>
+      <stop offset="1" stop-color="#b8722a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  <path d="M17 41.5c6.5 0 9-19 15.5-19S38.5 41.5 47 33" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+</svg>
