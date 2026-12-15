@@ -622,12 +622,6 @@ def render_index(site: dict, posts: list[dict]) -> None:
                     "inLanguage": site["lang"],
                     "isPartOf": {"@id": f"{site['base_url']}/#website"},
                     "publisher": {"@id": f"{site['base_url']}/#person"},
-                    "blogPost": [
-                        {"@type": "BlogPosting", "headline": p["title"],
-                         "url": site["base_url"] + p["url"],
-                         "datePublished": p["date"].isoformat()}
-                        for p in chunk
-                    ],
                 },
             ]})
 
