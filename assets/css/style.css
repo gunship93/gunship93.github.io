@@ -406,7 +406,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   border-collapse: collapse;
   font-size: 15px;
   line-height: 1.6;
-  min-width: 420px;
 }
 .prose th,
 .prose td {
@@ -510,4 +509,13 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .card { transition: none; }
+}
+
+/* 좁은 화면: 표를 가로 스크롤 없이 읽을 수 있게 */
+@media (max-width: 520px) {
+  .prose table { font-size: 14px; }
+  .prose th,
+  .prose td { padding: 9px 8px; }
+  .prose thead th { white-space: normal; }
+  .prose td:first-child { min-width: 40%; }
 }
