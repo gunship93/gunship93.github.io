@@ -177,6 +177,11 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   padding-bottom: 12px;
 }
 
+.post-list.single {
+  grid-template-columns: minmax(0, 480px);
+  justify-content: start;
+}
+
 .card {
   display: flex;
   flex-direction: column;

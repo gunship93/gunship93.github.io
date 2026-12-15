@@ -459,6 +459,7 @@ def render_index(site: dict, posts: list[dict]) -> None:
     <p class="hero-desc">{e(site['description'])}</p>
   </section>"""
         listing = "\n".join(post_card(p) for p in chunk)
+        list_class = "post-list single" if len(chunk) == 1 else "post-list"
         pager = ""
         prev_link = next_link = ""
         if idx > 1:
@@ -473,7 +474,7 @@ def render_index(site: dict, posts: list[dict]) -> None:
                  canonical=canonical)
             + '<main id="main">\n'
             + f'<div class="wrap">\n{hero}\n'
-            + f'<section class="post-list" aria-label="글 목록">\n{listing}\n</section>\n'
+            + f'<section class="{list_class}" aria-label="글 목록">\n{listing}\n</section>\n'
             + f'{pager}\n</div>\n</main>\n'
             + foot(site)
         )
@@ -554,6 +555,7 @@ def render_categories(site: dict, posts: list[dict]) -> list[str]:
     for name, items in groups.items():
         slug = items[0]["category_slug"]
         listing = "\n".join(post_card(p) for p in items)
+        list_class = "post-list single" if len(items) == 1 else "post-list"
         desc = f"{name} 카테고리 글 {len(items)}개. {site['tagline']}"
         page = (
             head(site, title=f"{name} · {site['title']}", description=desc,
@@ -561,7 +563,7 @@ def render_categories(site: dict, posts: list[dict]) -> list[str]:
             + '<main id="main">\n<div class="wrap">\n'
             + f'<section class="hero hero-compact"><p class="hero-kicker">카테고리</p>'
               f'<h1 class="hero-title">{e(name)}</h1><p class="hero-desc">글 {len(items)}개</p></section>\n'
-            + f'<section class="post-list">\n{listing}\n</section>\n'
+            + f'<section class="{list_class}">\n{listing}\n</section>\n'
             + '<p class="back-link"><a href="/">← 전체 글 보기</a></p>\n'
             + "</div>\n</main>\n" + foot(site)
         )
