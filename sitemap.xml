@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gunship93.github.io/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://gunship93.github.io/about.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://gunship93.github.io/privacy.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://gunship93.github.io/contact.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://gunship93.github.io/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://gunship93.github.io/about.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://gunship93.github.io/privacy.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://gunship93.github.io/contact.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://gunship93.github.io/posts/windows-11-kb5135566-known-issues/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://gunship93.github.io/posts/ai-agent-approval-delegation-rules/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://gunship93.github.io/posts/ai-tool-role-split/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://gunship93.github.io/posts/repeat-work-automation-order/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://gunship93.github.io/category/ai-review/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://gunship93.github.io/category/automation/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://gunship93.github.io/category/it-notes/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://gunship93.github.io/category/productivity/</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>

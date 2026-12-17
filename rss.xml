@@ -6,7 +6,37 @@
   <description>AI 도구와 업무 자동화를 실제 업무에 붙여 본 과정을 숫자와 함께 적습니다. 잘 된 것보다 안 된 이유를 자세히.</description>
   <language>ko</language>
   <atom:link href="https://gunship93.github.io/rss.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Wed, 16 Dec 2026 20:30:00 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 20:30:00 +0900</lastBuildDate>
+  <item>
+    <title>윈도우 11 12월 업데이트 KB5135566, 설치 후 확인할 증상 5개와 순서</title>
+    <link>https://gunship93.github.io/posts/windows-11-kb5135566-known-issues/</link>
+    <guid isPermaLink="true">https://gunship93.github.io/posts/windows-11-kb5135566-known-issues/</guid>
+    <pubDate>Thu, 17 Dec 2026 20:30:00 +0900</pubDate>
+    <category>IT실무</category>
+    <description>사무실 노트북 한 대는 99%에서 멈췄고, 다른 한 대는 블루투스 이어폰으로 걸려온 전화를 받지 못했습니다. 윈도우 11 12월 업데이트 KB5135566을 받은 뒤 마이크로소프트가 공식 목록에 올린 증상과 아직 조사 중인 것, 5분 안에 내 PC를 확인하는 순서를 정리했습니다.</description>
+    <content:encoded><![CDATA[<p>월요일 아침이었다. 노트북을 열었더니 &quot;업데이트 설치 중 99%&quot;가 금요일 퇴근할 때 그대로 떠 있었다. 옆자리 노트북은 문제없이 올라갔는데, 그쪽은 블루투스 이어폰으로 걸려온 전화를 못 받는다고 했다. 윈도우 11 12월 업데이트 KB5135566은 같은 걸 받았는데 증상은 완전히 달랐다.</p>
+<p>이 업데이트는 12월 8일(미국 시간) 배포됐고, 그 뒤로 마이크로소프트의 알려진 문제 목록이 12월 10일부터 16일까지 다섯 번 고쳐졌다. 증상이 계속 추가됐다는 뜻이다.</p>
+<h2 id="내가-받은-게-이-업데이트인지부터">내가 받은 게 이 업데이트인지부터</h2>
+<div class="table-wrap"><table><thead><tr><th>윈도우 11 버전</th><th>받는 업데이트</th><th>빌드</th></tr></thead><tbody><tr><td>26H2 (모든 에디션)</td><td>KB5135566</td><td>26300.10248</td></tr><tr><td>25H2 (모든 에디션)</td><td>KB5135566</td><td>26200.10248</td></tr><tr><td>24H2 (Enterprise·Education)</td><td>KB5135566</td><td>26100.10248</td></tr><tr><td>26H1</td><td>KB5135564</td><td>별도 배포</td></tr></tbody></table></div>
+<p><strong>24H2 Home·Pro는 이 업데이트 대상이 아니다.</strong> &quot;왜 나는 안 뜨지&quot; 하는 경우 대부분 여기다. 이번 달부터 빌드 번호가 <strong>9999를 넘어 다섯 자리</strong>로 바뀐 것도 알아 두자. 사내 자산관리 스크립트가 상한을 9999로 잡아 두면 기기가 엉뚱하게 걸러질 수 있다.</p>
+<h2 id="공식-목록에-올라온-증상-다섯-개">공식 목록에 올라온 증상 다섯 개</h2>
+<div class="table-wrap"><table><thead><tr><th>증상</th><th>걸리는 기기</th><th>지금 상태</th></tr></thead><tbody><tr><td>블루투스 핸즈프리 통화 실패</td><td>블루투스로 통화하는 앱</td><td><strong>KB5143899(12월 11일)</strong> 로 해결</td></tr><tr><td>설치 실패, 오류 <strong>0x800f081f</strong></td><td>10월 28일 이후 업데이트가 깔린 기기</td><td>조사 중</td></tr><tr><td>CPU 사용률 상승·로그인 지연</td><td>VDI, TPM 없음·서드파티 가상 TPM</td><td>TPM 2.0 켜기로 회피</td></tr><tr><td>작업 관리자 CPU 속도 표시 오류</td><td>24H2 Enterprise·Education</td><td>표시만 문제, 수정 예정</td></tr><tr><td>Autodesk Desktop Connector 파일 손상</td><td>Revit 등 동기화 파일</td><td>조사 중</td></tr></tbody></table></div>
+<p>블루투스는 이어폰이나 스피커가 아니라 <strong>통화용 핸즈프리 프로필</strong>이 문제였다. 음악은 잘 나오는데 전화만 안 되는, 설명하기 어려운 상태다. 12월 11일 이후 업데이트(KB5143899)를 설치하면 해당하지 않는다.</p>
+<p>내 노트북처럼 99% 근처에서 멈추는 건 <strong>0x800f081f</strong>일 가능성이 크다. 10월 28일 이후 업데이트(예: KB5127936)가 깔린 기기에서 나타나고, 아직 원인 조사 중이다. 다운로드는 되는데 설치만 실패한다.</p>
+<p>세 번째는 11월 업데이트 이후 <strong>CPU 사용률이 치솟고 로그인이 느려지는</strong> 증상이다. 작업 관리자에서 svchost.exe가 CPU를 잡고, 이벤트 뷰어에 KeyPreGenTask 실패(0x80090010, 0x80090030)가 반복된다. VDI 환경이나 TPM이 없는 기기에서 보고됐으니 가상 데스크톱을 쓰는 사무실이라면 먼저 볼 항목이다. 네 번째는 <strong>작업 관리자 표시만</strong> 이상한 것이고 실제 성능과는 무관하다.</p>
+<h2 id="공식-목록에-없는-것도-있다">공식 목록에 없는 것도 있다</h2>
+<p><img src="/assets/images/windows-11-kb5135566-official-vs-hearsay.webp" alt="공식 확인된 증상과 커뮤니티 제보가 두 갈래로 갈라지는 모습을 그린 일러스트" loading="lazy" decoding="async"></p>
+<p>업데이트 직후 노트북이 뜨거워지고 NPU 사용률이 99%에 머물렀다는 글이 커뮤니티에 돌았다. 나도 그 글을 보고 손이 갔다. 다만 <strong>12월 17일 현재</strong> 알려진 문제 목록에 NPU 과부하도, 발열도 없다. 목록에 없다고 없는 일이 되는 건 아니지만, 확인되지 않은 걸 원인으로 정해 두고 설정부터 건드리는 건 순서가 거꾸로다. 작업 관리자에서 CPU·GPU·NPU 사용률을 먼저 보고, 원인을 못 찾겠으면 되돌리기 쉬운 것부터 만진다. 자동 시작 프로그램은 되돌리기 쉽지만 시스템 서비스는 회사 PC에서 정책에 걸린다.</p>
+<h2 id="5분이면-되는-확인-순서">5분이면 되는 확인 순서</h2>
+<p><img src="/assets/images/windows-11-kb5135566-check-order.webp" alt="업데이트 기록, 빌드 번호, TPM, 통화 테스트를 순서대로 점검하는 네 단계를 그린 일러스트" loading="lazy" decoding="async"></p>
+<ol><li>설정 → Windows 업데이트 → 업데이트 기록에서 <strong>KB5135566과 설치 날짜</strong>를 본다. 실패한 이력도 여기 남는다.</li><li><code>winver</code>로 빌드 번호를 위 표와 대조한다. 다섯 자리면 정상 설치다.</li><li>블루투스 이어폰으로 <strong>전화를 한 번 걸고 받아 본다</strong>. 음악 재생만으로는 이번 증상을 못 잡는다.</li><li>관리자 PowerShell에서 <code>Get-Tpm</code>을 실행해 <code>TpmPresent</code>가 True인지 본다. False면 TPM 2.0을 먼저 켠다.</li></ol>
+<p>증상이 없으면 여기서 끝이다. 설치가 실패했다면 오류 코드를 적어 두고, 원문 문서의 갱신 날짜를 확인한다. 이 문서는 원인이 밝혀질 때마다 바뀌니 블로그 글보다 원문이 빠르다.</p>
+<h2 id="사무실에서-헷갈리는-예외">사무실에서 헷갈리는 예외</h2>
+<ul><li><strong>회사 PC는 시점이 다르다.</strong> 관리 정책이 걸린 기기는 관리자가 정한 날짜에 설치된다.</li><li><strong>12월 하순에는 비보안 미리보기 업데이트가 없고</strong>, 정기 배포는 2027년 1월에 다시 시작된다.</li><li><strong>고쳐진 것도 있다.</strong> Copilot 키가 설정을 여는 문제, 구형 PxHlpa64.sys 드라이버의 부팅 실패, 이미지 크기가 0인 문서의 인쇄 실패가 이번에 수정됐다.</li><li><strong>파워셸 원격 작업은 주의.</strong> 제약된 엔드포인트에서 같은 세션으로 명령을 연달아 돌리면 &quot;nested pipelines&quot; 오류가 날 수 있다.</li></ul>
+<p>증상이 다섯 갈래인데 셋은 이미 해결됐거나 표시만의 문제다. 확인 순서만 지키면 정리는 30분이면 끝난다. 나는 금요일 퇴근 전에 사무실 PC 세 대를 같은 순서로 돌려 보려고 한다.</p>
+<p>출처</p>
+<ul><li><a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update">Microsoft Support — December 8, 2026 · KB5135566</a></li><li><a href="https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2">Microsoft Learn — Resolved issues in Windows 11, version 24H2</a></li><li><a href="https://support.microsoft.com/en-us/help/5143899">Microsoft Support — KB5143899</a></li></ul>]]></content:encoded>
+  </item>
   <item>
     <title>AI 에이전트 승인 설정, 결제와 메일 맡기기 전에 정한 3단 기준</title>
     <link>https://gunship93.github.io/posts/ai-agent-approval-delegation-rules/</link>
