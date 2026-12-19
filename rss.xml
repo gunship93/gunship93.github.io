@@ -6,7 +6,38 @@
   <description>AI 도구와 업무 자동화를 실제 업무에 붙여 본 과정을 숫자와 함께 적습니다. 잘 된 것보다 안 된 이유를 자세히.</description>
   <language>ko</language>
   <atom:link href="https://gunship93.github.io/rss.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Fri, 18 Dec 2026 20:30:00 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 20:30:00 +0900</lastBuildDate>
+  <item>
+    <title>클로드 시트 무료 사용법, 엑셀 코파일럿 변경 내용 검토와 다른 점</title>
+    <link>https://gunship93.github.io/posts/claude-sheets-excel-copilot-review-edits/</link>
+    <guid isPermaLink="true">https://gunship93.github.io/posts/claude-sheets-excel-copilot-review-edits/</guid>
+    <pubDate>Sat, 19 Dec 2026 20:30:00 +0900</pubDate>
+    <category>업무자동화</category>
+    <description>클로드 시트가 12월 17일 무료 요금제까지 열렸습니다. 한 장에 100만 개 셀, 350개가 넘는 함수까지 되지만 매크로와 인쇄 레이아웃은 아직 안 됩니다. 엑셀 코파일럿에 새로 붙는 &#x27;변경 내용 검토&#x27;로 바뀐 칸만 골라 되돌리는 법과, 둘을 어디에 나눠 쓸지 적었습니다.</description>
+    <content:encoded><![CDATA[<p>금요일 퇴근 전이었다. 주간 취합표를 <strong>엑셀 코파일럿</strong>에 맡겨 놓고 돌아오니 합계 열 하나가 어긋나 있었다. 마침 같은 주에 <strong>클로드 시트 무료</strong> 개방이 있었고, 이번 주에 붙은 <strong>변경 내용 검토</strong>로 칸 하나만 골라 되돌릴 수도 있게 됐다. 두 도구를 같은 표에 붙여 놓고 다른 점을 적어 둔다.</p>
+<h2 id="이번-주에-열린-세-가지">이번 주에 열린 세 가지</h2>
+<p>앤트로픽은 <strong>12월 17일</strong> 유료 베타였던 클로드 시트를 정식 출시하며 무료 요금제까지 열었다. 마이크로소프트는 <strong>12월 15일</strong> 공지(MC1593033)로 엑셀 코파일럿의 &#x27;변경 내용 검토(Review edits)&#x27;를 알렸다. 오픈AI도 12월 17일 출시 노트에 &#x27;챗GPT 시트&#x27;를 올렸다가 며칠 안 돼 문구를 내렸다. 유료 요금제에서 웹·데스크톱 편집, 휴대폰은 보기만 된다는 내용이었지만 지금은 공식 노트에 없다. 계정에 보이면 쓰고, 안 보이면 기다리자.</p>
+<p><img src="/assets/images/claude-sheets-free-grid.webp" alt="시트 창 안에 탭과 수식 입력줄, 옆에 막대·원형 차트와 슬라이더, 아래에 카드 세 장이 놓인 모습을 그린 일러스트" loading="lazy" decoding="async"></p>
+<h2 id="클로드-시트-무료-사용법-세-단계면-된다">클로드 시트 무료 사용법 — 세 단계면 된다</h2>
+<p>클로드를 열고 채팅창에 &quot;프로젝트 추적표 만들어 줘&quot;라고 치거나, 왼쪽 <strong>아티팩트(Artifacts)</strong> 탭에서 <strong>Sheets</strong> 타일을 고르면 된다.</p>
+<ol><li>빈 시트로 시작하거나 CSV·엑셀·구글 스프레드시트 파일을 가져온다.</li><li>셀에 <code>=</code>를 치고 원하는 계산을 말로 적어 &#x27;Write this formula&#x27;를 누른 뒤 <strong>Keep</strong> 아니면 <strong>Discard</strong>를 고른다.</li><li>다 되면 <strong>.xlsx</strong>나 CSV로 내보낸다.</li></ol>
+<p>시트 하나에 <strong>100만 개</strong>까지 채울 수 있고 함수는 <strong>350개</strong>가 넘는다. 유료 베타에 없던 피벗 테이블과 필터 보기도 새로 붙었고, 조건부 서식과 차트, 드롭다운도 된다. 계정마다 순차 배포 중이라 오늘 다 보이진 않고, 시트에서 클로드를 부르면 요금제 사용량 한도에 들어간다.</p>
+<p><strong>연결 시트</strong>는 연결한 앱 데이터를 탭으로 불러와 새로고침 한 번에 다시 채운다. <strong>동적 시트</strong>는 슬라이더로 가정값을 바꿔 시나리오를 비교하고, 셀 숫자가 어떤 수식에서 나왔는지 따라가게 해 준다.</p>
+<h2 id="엑셀-코파일럿-변경-내용-검토-바뀐-칸만-되돌리기">엑셀 코파일럿 변경 내용 검토 — 바뀐 칸만 되돌리기</h2>
+<p>코파일럿은 이미 돌아가는 엑셀 파일 안에서 일한다. 응답 아래 <strong>Review edits</strong>를 누르면 바뀐 내용 요약이 뜨고, 항목을 누르면 그 셀·범위·개체로 이동한다. <strong>Undo this edit</strong>로 그 항목만 되돌리거나 <strong>Undo all</strong>로 그 응답의 변경을 통째로 취소한다. 마이크로소프트 예시에서는 한 번에 바꾼 <strong>11개 중 2개</strong>만 골라 되돌리고 9개는 남길 수 있었다.</p>
+<p>코파일럿은 승인 없이 바로 쓰고, 자동 저장이 켜져 있으면 동시 편집 중인 동료가 그 변경을 바로 본다. 실험은 사본에서 먼저 하는 게 안전하다. 배포는 <strong>12월 중순</strong>부터 <strong>2027년 1월 말</strong>까지다. 대상은 Excel용 코파일럿 자격이 있는 사용자이고 관리자가 켤 것은 없다.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>클로드 시트</th><th>엑셀 코파일럿 변경 내용 검토</th></tr></thead><tbody><tr><td>정식 출시</td><td>12월 17일, 무료 포함</td><td>12월 15일 공지, 1월 말까지 배포</td></tr><tr><td>일하는 곳</td><td>클로드 안의 새 시트</td><td>기존 엑셀 파일 안</td></tr><tr><td>규모</td><td><strong>100만 개</strong> 셀, 함수 <strong>350개</strong> 이상</td><td>공지에 따로 없음</td></tr><tr><td>되돌리기</td><td>변경 카드의 Undo, 지나면 버전 기록</td><td><strong>그 항목만</strong>, 또는 응답 하나 통째로</td></tr><tr><td>걸리는 점</td><td>PDF 내보내기·매크로·VBA·파워 쿼리·DAX·인쇄 레이아웃 미지원</td><td>승인 없이 바로 저장, 자동 저장 켜지면 동료가 먼저 봄</td></tr></tbody></table></div>
+<p><img src="/assets/images/excel-copilot-review-edits.webp" alt="표의 주황색 칸 두 곳에 되돌리기 화살표가, 초록색 칸에 체크가 붙고 돋보기로 한 칸을 들여다보며, 오른쪽에 점검표 카드가 놓인 모습을 그린 일러스트" loading="lazy" decoding="async"></p>
+<h2 id="둘-다-아직-손이-가는-곳-공유-전-점검">둘 다 아직 손이 가는 곳 — 공유 전 점검</h2>
+<p>클로드 시트는 PDF 내보내기와 매크로, VBA, 파워 쿼리, DAX, 인쇄 레이아웃이 아직 안 된다. 보수·정산 매크로 파일을 그대로 옮겨 오겠다는 생각은 접는 게 낫다. 되돌리기 카드도 몇 초 지나거나 셀을 건드리면 사라져 그 뒤에는 버전 기록으로 통째로 되돌려야 한다. 연결 시트는 불러온 데이터가 시트 접근자 누구에게나 보이니 사내 공지나 급여 자료는 링크 공유를 조심해야 한다.</p>
+<p>엑셀의 <strong>Undo all</strong>은 그 응답 하나만 되돌린다. 앞뒤 요청의 결과는 남고 파일 전체를 되돌리는 기능이 아니다. 검토 탭의 <strong>변경 내용 표시</strong>는 지원하는 변경을 최대 <strong>365일</strong>까지 기록하고, 코파일럿이 고친 칸과 사람이 고친 칸을 필터로 나눠 볼 수 있다(순차 배포 중).</p>
+<div class="table-wrap"><table><thead><tr><th>확인할 것</th><th>통과 기준</th></tr></thead><tbody><tr><td>코파일럿 응답</td><td>Review edits를 열고 바뀐 항목을 눈으로 확인했다</td></tr><tr><td>자동 저장</td><td>동시 편집 중인 동료가 먼저 본다는 걸 기억했다</td></tr><tr><td>연결 시트</td><td>불러온 데이터가 시트 접근자에게 보인다는 걸 확인했다</td></tr><tr><td>매크로 파일</td><td>인쇄 레이아웃이 필요하면 엑셀에 그대로 두었다</td></tr></tbody></table></div>
+<h2 id="내가-나눠-쓸-기준">내가 나눠 쓸 기준</h2>
+<p>새 추적표나 예산표를 처음부터 만들 때는 클로드 시트가 편하다. 말로 표를 만들고 같은 화면에서 셀과 수식을 고친다. 협력사가 준 양식처럼 이미 굴러가는 파일은 엑셀 코파일럿에 맡긴다. Review edits로 바뀐 칸만 확인하고 마음에 안 드는 항목만 되돌린 뒤 공유한다. 표가 커지면 그때는 사람이 직접 만지는 게 빠르다.</p>
+<p>다음 주 취합표부터 사본을 뜨고 Review edits를 먼저 열어 볼 생각이다. 클로드 시트는 집 가계부로 먼저 써 보려고 한다.</p>
+<p>출처</p>
+<ul><li><a href="https://claude.com/changelog/claude-sheets-is-generally-available">Anthropic Changelog — Claude Sheets GA</a></li><li><a href="https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets">Claude Help Center — Get started with Claude Sheets</a></li><li><a href="https://mc.merill.net/message/MC1593033">Microsoft 365 Message Center — MC1593033</a></li><li><a href="https://support.microsoft.com/en-us/excel/copilot/copilot-in-excel-tips">Microsoft Support — Copilot in Excel tips</a></li><li><a href="https://support.microsoft.com/en-us/excel/copilot/copilot-in-excel-change-history">Microsoft Support — Copilot in Excel change history</a></li><li><a href="https://japan.cnet.com/article/35256559/">CNET Japan — ChatGPTに「Excel」のような表計算機能</a></li><li><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">OpenAI Help Center — ChatGPT release notes</a></li></ul>]]></content:encoded>
+  </item>
   <item>
     <title>클로드 퀵 라이트 사용법, 한국어 받아쓰기 켜고 윈도우 음성 입력과 비교한 세 가지</title>
     <link>https://gunship93.github.io/posts/claude-quick-write-dictation/</link>
