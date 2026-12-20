@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>챗GPT 스카이다이브 윈도우 사용법, 1월 3일까지 주 1시간 무료 체험 · 릭의 실무 노트</title>
+<meta name="description" content="챗GPT 스카이다이브가 12월 18일 윈도우 데스크톱 앱에도 열렸습니다. 챗GPT 플러스와 비즈니스 스탠더드는 1월 3일 오전 3시(한국 시간)까지 매주 1시간 무료로 써 볼 수 있습니다. 켜는 순서, 무료 시간이 초기화되는 방식, 프로 요금제와 갈리는 한도, 멈추는 법과 개인정보 기준까지 정리했습니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://gunship93.github.io/posts/chatgpt-skydive-windows-guide/">
+<meta name="author" content="릭">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="릭의 실무 노트">
+<meta property="og:title" content="챗GPT 스카이다이브 윈도우 사용법, 1월 3일까지 주 1시간 무료 체험">
+<meta property="og:description" content="챗GPT 스카이다이브가 12월 18일 윈도우 데스크톱 앱에도 열렸습니다. 챗GPT 플러스와 비즈니스 스탠더드는 1월 3일 오전 3시(한국 시간)까지 매주 1시간 무료로 써 볼 수 있습니다. 켜는 순서, 무료 시간이 초기화되는 방식, 프로 요금제와 갈리는 한도, 멈추는 법과 개인정보 기준까지 정리했습니다.">
+<meta property="og:url" content="https://gunship93.github.io/posts/chatgpt-skydive-windows-guide/">
+<meta property="og:image" content="https://gunship93.github.io/assets/images/chatgpt-skydive-windows-hero.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="노트북 화면의 앱 창 위로 주황색 커서 화살표가 움직이고, 옆에 음성 파형 말풍선과 정지 버튼이 떠 있는 모습을 그린 편집 일러스트">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="챗GPT 스카이다이브 윈도우 사용법, 1월 3일까지 주 1시간 무료 체험">
+<meta name="twitter:description" content="챗GPT 스카이다이브가 12월 18일 윈도우 데스크톱 앱에도 열렸습니다. 챗GPT 플러스와 비즈니스 스탠더드는 1월 3일 오전 3시(한국 시간)까지 매주 1시간 무료로 써 볼 수 있습니다. 켜는 순서, 무료 시간이 초기화되는 방식, 프로 요금제와 갈리는 한도, 멈추는 법과 개인정보 기준까지 정리했습니다.">
+<meta name="twitter:image" content="https://gunship93.github.io/assets/images/chatgpt-skydive-windows-hero.webp">
+<meta property="article:published_time" content="2026-12-20T20:30:00+09:00">
+<meta property="article:modified_time" content="2026-12-20T20:30:00+09:00">
+<meta property="article:section" content="업무자동화">
+<meta property="article:tag" content="챗GPT스카이다이브">
+<meta property="article:tag" content="스카이다이브윈도우">
+<meta property="article:tag" content="챗GPT컴퓨터조작">
+<meta property="article:tag" content="AI에이전트">
+<meta property="article:tag" content="업무자동화">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="릭의 실무 노트 RSS" href="/rss.xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://gunship93.github.io/#website","url":"https://gunship93.github.io/","name":"릭의 실무 노트","alternateName":"AI·업무자동화·IT 실무를 직접 붙여 보고 남기는 기록","description":"AI 도구와 업무 자동화를 실제 업무에 붙여 본 과정을 숫자와 함께 적습니다. 잘 된 것보다 안 된 이유를 자세히.","inLanguage":"ko","publisher":{"@id":"https://gunship93.github.io/#person"}},{"@type":"Person","@id":"https://gunship93.github.io/#person","name":"릭","url":"https://gunship93.github.io/about.html","description":"AI·업무자동화·IT 실무를 직접 붙여 보고 남기는 기록","sameAs":["https://github.com/gunship93"]},{"@type":"BlogPosting","@id":"https://gunship93.github.io/posts/chatgpt-skydive-windows-guide/#article","headline":"챗GPT 스카이다이브 윈도우 사용법, 1월 3일까지 주 1시간 무료 체험","description":"챗GPT 스카이다이브가 12월 18일 윈도우 데스크톱 앱에도 열렸습니다. 챗GPT 플러스와 비즈니스 스탠더드는 1월 3일 오전 3시(한국 시간)까지 매주 1시간 무료로 써 볼 수 있습니다. 켜는 순서, 무료 시간이 초기화되는 방식, 프로 요금제와 갈리는 한도, 멈추는 법과 개인정보 기준까지 정리했습니다.","datePublished":"2026-12-20T20:30:00+09:00","dateModified":"2026-12-20T20:30:00+09:00","inLanguage":"ko","url":"https://gunship93.github.io/posts/chatgpt-skydive-windows-guide/","mainEntityOfPage":{"@type":"WebPage","@id":"https://gunship93.github.io/posts/chatgpt-skydive-windows-guide/"},"author":{"@type":"Person","@id":"https://gunship93.github.io/#person","name":"릭","url":"https://gunship93.github.io/about.html","description":"AI·업무자동화·IT 실무를 직접 붙여 보고 남기는 기록","sameAs":["https://github.com/gunship93"]},"publisher":{"@type":"Person","name":"릭","url":"https://gunship93.github.io/about.html","description":"AI·업무자동화·IT 실무를 직접 붙여 보고 남기는 기록","sameAs":["https://github.com/gunship93"],"logo":{"@type":"ImageObject","url":"https://gunship93.github.io/assets/images/logo.png","width":512,"height":512}},"isPartOf":{"@type":"Blog","@id":"https://gunship93.github.io/#blog","name":"릭의 실무 노트","url":"https://gunship93.github.io/"},"articleSection":"업무자동화","keywords":"챗GPT스카이다이브, 스카이다이브윈도우, 챗GPT컴퓨터조작, AI에이전트, 업무자동화","image":{"@type":"ImageObject","url":"https://gunship93.github.io/assets/images/chatgpt-skydive-windows-hero.webp","width":1600,"height":900}},{"@type":"BreadcrumbList","@id":"https://gunship93.github.io/posts/chatgpt-skydive-windows-guide/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://gunship93.github.io/"},{"@type":"ListItem","position":2,"name":"업무자동화","item":"https://gunship93.github.io/category/automation/"},{"@type":"ListItem","position":3,"name":"챗GPT 스카이다이브 윈도우 사용법, 1월 3일까지 주 1시간 무료 체험","item":"https://gunship93.github.io/posts/chatgpt-skydive-windows-guide/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">릭의 실무 노트</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">글</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/rss.xml" class="nav-rss">RSS</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="wrap post">
+<nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/category/automation/">업무자동화</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">챗GPT 스카이다이브 윈도우 사용법, 1월 3일까지 주 1시간 무료 체험</span></nav><header class="post-head">
+<div class="card-meta"><time datetime="2026-12-20">2026년 12월 20일</time><a class="chip" href="/category/automation/">업무자동화</a><span class="dot">·</span><span>5분 읽기</span></div>
+<h1 class="post-title">챗GPT 스카이다이브 윈도우 사용법, 1월 3일까지 주 1시간 무료 체험</h1>
+<p class="post-lead">챗GPT 스카이다이브가 12월 18일 윈도우 데스크톱 앱에도 열렸습니다. 챗GPT 플러스와 비즈니스 스탠더드는 1월 3일 오전 3시(한국 시간)까지 매주 1시간 무료로 써 볼 수 있습니다. 켜는 순서, 무료 시간이 초기화되는 방식, 프로 요금제와 갈리는 한도, 멈추는 법과 개인정보 기준까지 정리했습니다.</p>
+</header>
+<figure class="post-hero"><img src="/assets/images/chatgpt-skydive-windows-hero.webp" alt="노트북 화면의 앱 창 위로 주황색 커서 화살표가 움직이고, 옆에 음성 파형 말풍선과 정지 버튼이 떠 있는 모습을 그린 편집 일러스트" width="1600" height="800" fetchpriority="high" decoding="async"></figure><div class="prose">
+<p>금요일 저녁, 윈도우 노트북에 견적서 창 세 개를 띄우고 숫자를 옮기고 있었다. 챗GPT 데스크톱 앱 왼쪽 아래 프로필 옆에 <strong>챗GPT 스카이다이브</strong> 버튼이 새로 생겼다. 12월 18일 윈도우 지원이 열려 <strong>챗GPT 스카이다이브 윈도우 사용법</strong>을 바로 따라 해 봤다. 1월 3일까지는 플러스도 주 1시간 무료다. 표 옮기는 데 2분 걸렸고, 헛짚은 순간도 세 번 있었다.</p>
+<h2 id="챗gpt-스카이다이브-윈도우-지원-12월-18일에-열린-것">챗GPT 스카이다이브 윈도우 지원 — 12월 18일에 열린 것</h2>
+<p>오픈AI는 <strong>12월 14일</strong> 맥용 챗GPT 앱에 먼저 열고 <strong>12월 18일</strong> 윈도우 앱에도 풀었다. 말이나 글로 시키면 화면을 보며 자기 커서로 클릭·입력한다. 화면을 실시간 영상으로 보내 스크린샷 방식보다 빠르다.</p>
+<div class="table-wrap"><table><thead><tr><th>요금제</th><th>스카이다이브</th></tr></thead><tbody><tr><td>ChatGPT Plus</td><td>무료 체험 <strong>주 1시간</strong></td></tr><tr><td>Business Standard</td><td>무료 체험 <strong>주 1시간</strong></td></tr><tr><td>Pro 100·200·500</td><td>포함(최고 속도는 Pro 500만)</td></tr><tr><td>Business Premium</td><td>포함</td></tr></tbody></table></div>
+<p>Plus와 Pro는 EEA·영국·스위스에서 빠지고, Business는 전 지역이다. 무료 체험은 자동으로 붙고 순차 배포라 오늘 안 보일 수도 있다. 맥은 <strong>macOS 26 이상</strong>이 필요하고, 한국은 제외 지역이 아니다.</p>
+<h2 id="설치하고-켜는-순서-사이드바에서-스카이다이브-찾기">설치하고 켜는 순서 — 사이드바에서 스카이다이브 찾기</h2>
+<ol><li>윈도우용 <strong>챗GPT 데스크톱 앱</strong>을 최신 버전으로. ChatGPT Classic이 있으면 ChatGPT를 연다.</li><li>무료 체험이 붙은 계정으로 로그인한다. 계정이 여럿이면 여기서 헛갈린다.</li><li>사이드바 맨 아래 프로필 옆 <strong>Skydive</strong>를 누르고 안내를 따른다. 마이크를 허용하면 말로, 아니면 글로 시킨다.</li><li>클릭·타이핑 속도는 작업 표시줄의 스카이다이브 메뉴에서 바꾼다. 맥 기본 단축키는 Control+Space다.</li></ol>
+<p>안 보이면 계정을 바꾸고, 스토어에서 업데이트한 뒤 앱을 껐다 다시 연다. 나는 버튼을 셋째 날에야 봤다.</p>
+<h2 id="무료-1시간-언제-초기화되고-무엇이-차감되나">무료 1시간, 언제 초기화되고 무엇이 차감되나</h2>
+<p><img src="/assets/images/chatgpt-skydive-free-hour.webp" alt="주황색 1/12 조각이 강조된 시계와 일주일 점 일곱 개가 찍힌 달력 카드, 초기화 화살표와 체크 배지가 놓인 모습을 그린 일러스트" loading="lazy" decoding="async"></p>
+<p>무료 체험은 <strong>12월 18일부터 1월 2일 오전 10시(태평양 시간)</strong>, 한국 시간 <strong>1월 3일 오전 3시</strong>에 한꺼번에 끝난다.</p>
+<ul><li><strong>매주 최대 60분</strong>, 기본 속도로만. 따로 등록할 필요가 없다.</li><li>첫 주는 <strong>처음 쓴 날</strong>에 시작해 <strong>7일마다</strong> 다시 찬다. 24일에 처음 썼다면 31일에 한 시간이 더 생긴다.</li><li>끝나기 <strong>7일 안에 처음 쓰면</strong> 두 번째 한 시간은 없다. 다 쓰면 &quot;Out of usage&quot;가 뜬다.</li><li>행사가 끝나면 시간이 남아도 Plus는 막힌다. 계속 쓰려면 Pro로 올리거나 Business는 Premium 좌석을 요청한다.</li><li>무료 한 시간은 <strong>코덱스 한도와 따로</strong>다.</li></ul>
+<p>Pro와 Business Premium은 ChatGPT Work, Codex와 <strong>사용량을 같이 쓴다</strong>. 백그라운드 청취도 차감되고, 5시간·주간 한도를 <strong>50% 넘게</strong> 쓰면 계속할지 묻고 멈춘다. 한도를 다 쓰면 크레딧으로 이어 가는데 기본 <strong>분당 50크레딧</strong>, 최고 속도(Pro 500만) <strong>분당 500크레딧</strong>이다.</p>
+<h2 id="실제로-맡겨-본-일과-자주-멈춘-곳">실제로 맡겨 본 일과 자주 멈춘 곳</h2>
+<p><img src="/assets/images/skydive-stop-safety-checklist.webp" alt="앱 창 위의 주황색 커서와 큰 정지 버튼, 마우스에 손을 올린 모습, 방패와 점검표 카드가 놓인 모습을 그린 일러스트" loading="lazy" decoding="async"></p>
+<p>첫째는 견적서 창 두 개에서 같은 항목 금액만 옮겨 적게 한 일. 창을 오가며 붙여 넣는 건 사람보다 빨랐다. 둘째는 보고서 표를 막대로 바꾸고 범례를 아래로 내린 일. 셋째는 사진 편집기에서 &quot;그림자 메뉴가 어디 있냐&quot;고 물어 화면에 동그라미를 띄운 일인데, 이건 직접 눌렀다.</p>
+<p>멈칫한 곳도 있었다. 앱 로딩은 사람과 똑같이 기다리고, 어떤 앱은 조작 속도를 제한한다. 말이 끝나기 전에 먼저 움직일 수 있다. 성능은 오픈AI 자체 측정으로, 기존 기능보다 반응이 기본 <strong>17배</strong>, 최고 속도 <strong>26배</strong> 빠르고 OSWorld 2.1 과제 시간은 <strong>11분에서 2분</strong>으로 줄었다고 한다. 해외에서는 비용·오작동·보안 지적도 나온다.</p>
+<h2 id="멈추는-법과-개인정보-화면은-저장하지-않는다">멈추는 법과 개인정보 — 화면은 저장하지 않는다</h2>
+<ul><li><strong>멈추기</strong>: 화면의 <strong>Stop</strong> 버튼이나 사이드바의 &#x27;Stop Skydive&#x27;. 마우스를 움직이면 멈추지만 일부 동작은 이어질 수 있다. 맥은 1초 안에 Esc 두 번.</li><li><strong>마이크 끄기</strong>: 입력칸을 펼쳐 마이크 아이콘을 누른다.</li><li><strong>확인을 묻는 순간</strong>: 메시지 발송이나 파일 영구 삭제 전에는 몇 초간 멈춰 검토를 묻는다.</li><li><strong>개인정보</strong>: 화면 영상과 마이크 소리는 저장하지 않고 모델 학습에도 쓰지 않는다. 다만 안전 점검에 걸리면 요청·녹취록·화면 요약·동작 기록을 보관할 수 있다. 스카이다이브가 연 ChatGPT·Codex 대화는 평소 설정을 따른다.</li></ul>
+<h2 id="무료-체험-전-점검표">무료 체험 전 점검표</h2>
+<div class="table-wrap"><table><thead><tr><th>확인할 것</th><th>통과 기준</th></tr></thead><tbody><tr><td>앱과 계정</td><td>사이드바에 Skydive가 보이고, 대상 요금제로 로그인했다</td></tr><tr><td>무료 시간</td><td>처음 쓴 날과 7일 뒤 초기화, 1월 3일 오전 3시 종료</td></tr><tr><td>속도 설정</td><td>처음엔 클릭·타이핑 속도를 Deliberate로 낮춘다</td></tr><tr><td>멈추기</td><td>화면의 Stop 버튼 위치를 먼저 찾아 둔다</td></tr><tr><td>보내기·삭제</td><td>메일 발송과 영구 삭제는 내가 직접 확인한다</td></tr><tr><td>민감한 창</td><td>급여·계약·개인정보 창은 닫은 뒤 시킨다</td></tr></tbody></table></div>
+<h2 id="내가-나눠-쓸-기준">내가 나눠 쓸 기준</h2>
+<p>반복 클릭, 양식 옮기기, 차트 모양 바꾸기처럼 <strong>무엇을 할지 내가 아는 일</strong>은 스카이다이브에 맡긴다. 메일 발송, 결재, 파일 삭제는 직접 한다. 회사 Business Standard면 관리자에게 Premium 좌석을 요청해야 체험 뒤에도 이어진다.</p>
+<p>윈도우는 앱 업데이트만 하면 된다. 나는 연말에 가계부 정리로 손에 익히고, 1월 3일 전에 업무에 쓸지 정하려고 한다. 무료 한 시간은 짧다. 무엇을 맡길지 적어 놓고 켜는 게 낫다.</p>
+<p>출처</p>
+<ul><li><a href="https://openai.com/index/meet-skydive/">OpenAI — Meet Skydive</a></li><li><a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows">OpenAI Help Center — Using Skydive on Mac and Windows</a></li><li><a href="https://help.openai.com/en/articles/20001753-skydive-holiday-promo">OpenAI Help Center — Skydive holiday promo</a></li><li><a href="https://www.dt.co.kr/article/12101453">디지털타임스 — 말로 윈도우 PC 조작…오픈AI, &#x27;스카이다이브&#x27; 지원 확대</a></li></ul>
+</div>
+<ul class="tags" aria-label="태그"><li>#챗GPT스카이다이브</li><li>#스카이다이브윈도우</li><li>#챗GPT컴퓨터조작</li><li>#AI에이전트</li><li>#업무자동화</li></ul><nav class="postnav" aria-label="이웃 글"><a class="postnav-item" href="/posts/claude-sheets-excel-copilot-review-edits/"><span class="postnav-label">다음 글</span><span class="postnav-title">클로드 시트 무료 사용법, 엑셀 코파일럿 변경 내용 검토와 다른 점</span></a></nav></article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-about">
+      <p class="footer-title">릭의 실무 노트</p>
+      <p class="footer-desc">AI·업무자동화·IT 실무를 직접 붙여 보고 남기는 기록</p>
+    </div>
+    <nav class="footer-nav" aria-label="바닥글 메뉴">
+      <a href="/about.html">소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/contact.html">문의</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="https://github.com/gunship93" rel="me noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 릭. 이 블로그의 글은 직접 써 보고 정리한 기록입니다.</p>
+  </div>
+</footer>
+</body>
+</html>
