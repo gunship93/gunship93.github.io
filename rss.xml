@@ -6,7 +6,37 @@
   <description>AI 도구와 업무 자동화를 실제 업무에 붙여 본 과정을 숫자와 함께 적습니다. 잘 된 것보다 안 된 이유를 자세히.</description>
   <language>ko</language>
   <atom:link href="https://gunship93.github.io/rss.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Mon, 21 Dec 2026 20:30:00 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 20:30:00 +0900</lastBuildDate>
+  <item>
+    <title>클로드 소넷 5.6 무료 기본 모델, 오퍼스 5.6 차이와 사용량 2배 마감일</title>
+    <link>https://gunship93.github.io/posts/claude-opus-sonnet-5-6-free-plan-usage-reset/</link>
+    <guid isPermaLink="true">https://gunship93.github.io/posts/claude-opus-sonnet-5-6-free-plan-usage-reset/</guid>
+    <pubDate>Tue, 22 Dec 2026 20:30:00 +0900</pubDate>
+    <category>AI리뷰</category>
+    <description>앤트로픽이 12월 21일 클로드 오퍼스 5.6과 소넷 5.6을 공개했습니다. claude.ai 무료 요금제 기본 모델은 소넷 5.6으로 바뀌었고, 유료 요금제는 한국 시간 1월 4일 오전 9시까지 사용량이 최대 2배입니다. 한도 초기화 1회는 12월 25일 오후 4시 59분까지 직접 눌러야 하고, Enterprise는 관리자가 켜야 합니다. 대상과 빠진 조건까지 정리했습니다.</description>
+    <content:encoded><![CDATA[<p>화요일 아침, 출근해서 클로드 창을 먼저 열었다. 어제까지 보던 이름이 아니라 <strong>소넷 5.6</strong>이 떠 있었다. 무료 계정인데도 말이다. 12월 21일(현지 시간) 앤트로픽이 <strong>클로드 오퍼스 5.6</strong>과 <strong>클로드 소넷 5.6</strong>을 내놓으면서 claude.ai 무료 요금제 기본 모델을 소넷 5.6으로 바꿨다. 연말 사용량 2배와 초기화 1회도 같은 날 붙었다. 기한이 짧아서 확인한 것부터 적어 둔다.</p>
+<h2 id="클로드-소넷-5-6-무료-기본-모델-오퍼스-5-6과-뭐가-다른가">클로드 소넷 5.6 무료 기본 모델, 오퍼스 5.6과 뭐가 다른가</h2>
+<p>앤트로픽 공식 발표문 기준이다. 무료 요금제는 <strong>소넷 5.6</strong>이 기본이고, 유료 요금제(Pro·Max·Ultra·Team)는 <strong>오퍼스 5.6</strong>과 소넷 5.6을 둘 다 고를 수 있다. Enterprise는 두 모델 모두 기본값이 꺼져 있어 관리자가 <code>Organization settings &gt; Models</code>에서 켜야 한다.</p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>무료</th><th>유료(Pro·Max·Ultra·Team)</th><th>Enterprise</th></tr></thead><tbody><tr><td>기본 모델</td><td>소넷 5.6</td><td>오퍼스 5.6·소넷 5.6 선택</td><td>기본 꺼짐, 관리자가 켬</td></tr><tr><td>연말 사용량 2배</td><td>제외</td><td>대상</td><td>좌석형만</td></tr><tr><td>초기화 1회</td><td>없음</td><td>대상</td><td>좌석형만</td></tr></tbody></table></div>
+<p>가격은 이전 모델과 같다. API 기준 100만 토큰당 오퍼스 5.6은 입력 <strong>4달러</strong>·출력 <strong>20달러</strong>, 소넷 5.6은 입력 <strong>2달러</strong>·출력 <strong>10달러</strong>다. 모델 ID는 <code>claude-opus-5-6</code>, <code>claude-sonnet-5-6</code>이다.</p>
+<p>성적표도 봐 둘 만하다. FrontierCode 2.0에서 오퍼스 5.6이 <strong>57.6%</strong>(오퍼스 5.5는 47.3%), 소넷 5.6이 <strong>52.1%</strong>(42.2%)이고, AutomationBench 1.5는 오퍼스 5.6 <strong>63.0%</strong>, 소넷 5.6 <strong>50.0%</strong>다. 다만 가장 높은 노력 설정의 점수이고, 제미나이 4 네온이 이 시험에서 71.0%로 앞섰다.</p>
+<h2 id="사용량-2배-한국-시간-1월-4일-오전-9시까지">사용량 2배, 한국 시간 1월 4일 오전 9시까지</h2>
+<p><img src="/assets/images/claude-5-6-usage-double-reset-clock.webp" alt="반쯤 찬 주황색·연두색 사용량 막대와 초기화 화살표, 벽시계가 그려진 일러스트" loading="lazy" decoding="async"></p>
+<p>앤트로픽 도움말 기준 기간은 태평양 시간 <strong>12월 21일 오전 11시부터 1월 3일 오후 4시까지</strong>, 한국 시간으로는 <strong>12월 22일 오전 4시부터 2027년 1월 4일 오전 9시까지</strong>다. 한도를 올리는 게 아니라 쓴 양이 <strong>5시간 한도와 주간 한도에 절반만</strong> 계산된다. 이미 쓴 양은 막대에 그대로 남는다.</p>
+<p>대상은 Pro·Max·Ultra 개인 계정과 Team·좌석형 Enterprise다. 개인 계정은 <strong>한국 시간 12월 22일 오전 3시(태평양 시간 12월 21일 오전 10시) 이전에 만든 계정</strong>이어야 하고, Team·Enterprise는 그 전에 만든 조직이어야 한다. 앱스토어·구글플레이 구독도 포함된다.</p>
+<p>빠지는 경우도 분명하다. <strong>무료 요금제</strong>, 사용량 기반·HIPAA 적용·정부·공립학교 Enterprise는 대상이 아니다. 웹·데스크톱·모바일 앱과 클로드 코드에는 적용되지만, API·사용량 크레딧과 아마존 베드락·구글 클라우드·마이크로소프트 파운드리 경유는 제외다. Max·Ultra의 추가 게스트 패스도 한국 결제 계정은 빠진다.</p>
+<h2 id="초기화-1회-12월-25일-오후-4시-59분까지-직접-눌러야-한다">초기화 1회, 12월 25일 오후 4시 59분까지 — 직접 눌러야 한다</h2>
+<p>기준 시각 전에 이미 대상 요금제를 쓰던 계정에는 <strong>한도 초기화 1회</strong>가 들어온다. 한국 시간 <strong>12월 25일 오후 4시 59분</strong>(태평양 시간 12월 24일 오후 11시 59분)까지 <strong>Settings &gt; Usage</strong>에서 직접 눌러야 하고, 안 누르면 사라진다. 한도를 다 채우지 않았어도 미리 쓸 수 있다. 누르면 5시간·주간 한도가 비워지고(페이블 포함), 원래 초기화 시각은 그대로다. 사용량 크레딧을 켜 둔 계정은 버튼이 안 뜰 수 있다.</p>
+<h2 id="조용히-바뀐-안전장치와-3d-빌드">조용히 바뀐 안전장치와 3D 빌드</h2>
+<p><img src="/assets/images/claude-5-6-safeguards-redirect-3d-build.webp" alt="방패가 놓인 갈림길에서 큰 주황색 카드로 가던 화살표가 작은 연두색 카드로 꺾이고, 돋보기와 3D 육면체가 떠 있는 일러스트" loading="lazy" decoding="async"></p>
+<p>발표문에서 분량이 가장 많았던 쪽은 성능보다 <strong>안전장치</strong>다. 생물학, 사이버보안, 암호학, 대규모 언어 모델 사전학습 연구 일부가 대상이다. 분류기가 위험하다고 판단한 요청은 대부분 이전 모델로 넘어가고 알림이 뜬다. 오퍼스 5.6의 생물학 요청은 오퍼스 5로, 사전학습 관련 요청은 오퍼스 5.5로, 소넷 5.6의 생물학 요청은 소넷 5.5로 간다. 앤트로픽은 안전장치가 없으면 오퍼스 5.6이 자사 <strong>CB-2</strong> 기준에 해당한다고 판정해 공개를 미뤘고, 오탐이 있을 수 있다고 인정했다. 사전학습 분류기는 세션의 <strong>0.1% 미만</strong>으로 추정되고 오퍼스 5.6에만 붙는다.</p>
+<p>새 기능으로는 <strong>클로드 3D 빌드</strong>가 있다. 말로 설명하면 3D 모델을 만들고 다듬어 출력·3D 프린팅용으로 내보내는 새 아티팩트 형식이다. 두 모델은 클로드 듀엣에도 순차 적용된다.</p>
+<h2 id="오늘-확인할-체크리스트">오늘 확인할 체크리스트</h2>
+<div class="table-wrap"><table><thead><tr><th>확인할 것</th><th>내 계정 기준</th></tr></thead><tbody><tr><td>기본 모델</td><td>무료는 소넷 5.6 자동 변경, 유료는 오퍼스 5.6 선택 가능</td></tr><tr><td>2배 대상</td><td>Pro·Max·Ultra는 12월 22일 오전 3시 전 생성 계정. 무료 제외</td></tr><tr><td>한도 초기화</td><td>12월 25일 오후 4시 59분 전 Settings &gt; Usage에서 직접 누름</td></tr><tr><td>회사 계정</td><td>Enterprise는 관리자가 <code>Organization settings &gt; Models</code>에서 켬</td></tr><tr><td>개발자·API</td><td><code>claude-opus-5-6</code>, <code>claude-sonnet-5-6</code>. 2배는 API·클라우드 경유 제외</td></tr></tbody></table></div>
+<p>직접 써 보니 무료 계정에서도 체감은 분명했다. 주간 취합표에서 빠진 항목을 찾으라고 시켰더니 고친 칸만 짚었다. 다만 숫자가 걸린 마감 자료는 결국 내가 다시 본다. 한도가 빡빡한 유료 사용자라면 1월 4일 오전 9시 전에 긴 검토 작업을 끝내 두자.</p>
+<p>출처</p>
+<ul><li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic — Introducing Claude Opus 5.6 and Claude Sonnet 5.6 (12.21)</a></li><li><a href="https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6">Claude Changelog — Claude Opus 5.6 and Claude Sonnet 5.6</a></li><li><a href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion">Claude Help Center — Holiday 2026 usage promotion</a></li><li><a href="https://claude.com/resources/articles/claude-3d-builds">Claude — Claude 3D Builds</a></li></ul>]]></content:encoded>
+  </item>
   <item>
     <title>모두의 AI 사용법, 에이닷올·톡톡박사·이음큐브 전화·카톡·TV로 증명서까지</title>
     <link>https://gunship93.github.io/posts/modu-ai-adotall-toktokbaksa-ieumcube/</link>
