@@ -6,7 +6,40 @@
   <description>AI 도구와 업무 자동화를 실제 업무에 붙여 본 과정을 숫자와 함께 적습니다. 잘 된 것보다 안 된 이유를 자세히.</description>
   <language>ko</language>
   <atom:link href="https://gunship93.github.io/rss.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Wed, 23 Dec 2026 20:30:00 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 20:30:00 +0900</lastBuildDate>
+  <item>
+    <title>네이버 버드 사용법, 만 19세 본인인증·초대 링크 대기·하루 한도 정리</title>
+    <link>https://gunship93.github.io/posts/naver-bird-how-to-use-invite-waitlist-limit/</link>
+    <guid isPermaLink="true">https://gunship93.github.io/posts/naver-bird-how-to-use-invite-waitlist-limit/</guid>
+    <pubDate>Thu, 24 Dec 2026 20:30:00 +0900</pubDate>
+    <category>AI리뷰</category>
+    <description>네이버가 12월 16일 내놓은 개인형 AI 에이전트 &#x27;버드(Bird)&#x27;. 만 19세 이상 실명·휴대전화 인증을 마치고 대기 명단에 올라, 자리가 열리면 24시간 안에 가입을 마쳐야 합니다. 친구 초대 링크로 더 먼저 들어갈 수 있고, 하루 사용량은 매일 오전 4시에 다시 채워집니다. 오늘(24일)까지인 크리스마스 초대 이벤트까지 공식 자료로 확인한 것만 정리했습니다.</description>
+    <content:encoded><![CDATA[<p>어제 저녁 카카오 하츠 사전신청을 눌러 놓고, 이번엔 네이버 버드 사용법을 찾아 앱을 깔았다. 12월 16일 나온 네이버의 개인형 AI 에이전트 <strong>버드(Bird)</strong>다. 만 19세 본인인증까지 마치면 될 줄 알았는데, 다음 화면이 대기 명단이었다. 순번도 안 보인다. 초대 링크가 있으면 더 먼저 들어간다는데, 주변에 버드를 쓰는 사람이 아직 없다.</p>
+<h2 id="네이버-버드-사용법-만-19세-본인인증이-먼저다">네이버 버드 사용법, 만 19세 본인인증이 먼저다</h2>
+<p>12월 16일 구글 플레이스토어와 애플 앱스토어에 나왔다. 스토어 이름은 &#x27;버드 – AI 얼리버드&#x27;다. 조건은 <strong>만 19세 이상</strong> 네이버 회원이 <strong>실명 인증과 휴대전화 본인 인증</strong>을 마치는 것(보도자료). 앱스토어 연령 등급 15+는 콘텐츠 등급이라 가입 조건과는 다르다. 아이폰은 <strong>iOS 26.0 이상</strong>이 필요하다. 내 아이디는 실명 인증이 안 된 상태라 인증부터 마치고 다시 로그인했다.</p>
+<p>버드는 쇼핑·예약·지도·캘린더·메일과 자체 API로 이어져 있다. 미용실 예약 시기를 먼저 제안하고, 빈 시간을 조회해 예약을 승인하면 캘린더 등록과 네이버지도 이동 경로 안내까지 이어진다. 쿠폰 적용가 비교나 객실 조회는 <strong>측정 당시 기준 최대 8배</strong> 빠르다고 회사가 밝혔다.</p>
+<h2 id="버드-대기-24시간과-초대-링크-순번이-안-보이는-이유">버드 대기 24시간과 초대 링크 — 순번이 안 보이는 이유</h2>
+<p><img src="/assets/images/naver-bird-waitlist-invite-flow.webp" alt="줄 선 사람들이 새 문장 위의 문으로 향하고, 한 사람이 초대 카드를 건네받으며 옆에 모래시계와 시계가 놓인 일러스트" loading="lazy" decoding="async"></p>
+<p>도움말은 몰리지 않게 순서대로 입장한다고 적었다. 순번은 알려 주지 않고, 입장 알림도 신청한 사람에게만 간다. 알림을 신청하지 않았어도 자리가 열린 때부터 <strong>24시간 안에</strong> 가입을 마치면 들어간다. 지나면 자리는 다음 사람에게 넘어가고 대기 순서는 맨 뒤로 옮겨진다.</p>
+<p>초대 링크는 친구 화면 위 <strong>[초대]</strong>에서 만들어 복사하거나 보낼 앱을 골라 보낸다. 계속 초대할 수 있고, 링크로 대기 중이면 더 먼저 입장한다. 대신 그때는 [대기 취소]가 없고 알림만 취소된다. 일반 대기에서 취소하면 다시 신청할 때 맨 뒤부터다.</p>
+<h2 id="하루-사용량은-오전-4시에-다시-찬다">하루 사용량은 오전 4시에 다시 찬다</h2>
+<p><img src="/assets/images/naver-bird-daily-limit-refill.webp" alt="반쯤 찬 둥근 게이지 옆에 해가 뜬 시계와 새 무늬가 찍힌 쿠폰 묶음, 회색 말풍선에서 주황 말풍선으로 바뀌는 그림" loading="lazy" decoding="async"></p>
+<p>버드는 <strong>무료</strong>이고 앱 안 결제나 구독이 없다. 하루 사용량은 <strong>매일 오전 4시에</strong> 다시 채워진다. 쓴 만큼은 설정 › 사용량에서 보고, 80%와 100%에서 알림이 온다. 다 쓰면 새 대화와 새 작업은 막히고 지난 대화·결과는 그대로 본다. 하루에 정확히 몇 번인지는 공식 문서에 숫자가 없다.</p>
+<p><strong>초기화 쿠폰</strong>은 내가 초대한 친구가 가입을 마치면 1장씩 <strong>최대 10장</strong>까지 받는다. 하루 1장, 받은 때부터 <strong>30일</strong> 안에 쓰고, 남은 수와 만료 시각은 설정 › 사용량에서 본다. 해지하면 남은 쿠폰은 사라진다.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>언제부터</th><th>규칙</th><th>넘기거나 다 쓰면</th></tr></thead><tbody><tr><td>입장 마감</td><td>자리가 열린 때</td><td>24시간 안에 가입</td><td>자리는 다음 사람에게, 순서는 맨 뒤로</td></tr><tr><td>하루 사용량</td><td>매일 오전 4시 재충전</td><td>80%·100% 알림</td><td>새 대화·새 작업 제한</td></tr><tr><td>초기화 쿠폰</td><td>받은 때</td><td>하루 1장, 30일</td><td>해지하면 삭제</td></tr><tr><td>크리스마스 초대</td><td>12월 21일 10시</td><td>24일까지, 최대 10명</td><td>소진 시 조기 종료</td></tr></tbody></table></div>
+<h2 id="결제-메일-예약은-어디서-멈추나">결제·메일·예약은 어디서 멈추나</h2>
+<p>결제, 메일 보내기, 파일 공유, 예약 완료·변경·취소는 먼저 안내한 뒤 사용자가 확인해야 진행한다. 카드 버튼을 누르거나 &quot;응 보내 줘&quot;처럼 분명히 답해도 확인이다. 반면 <strong>송금·이체·정기결제 변경·해지·투자 주문</strong>은 처리하지 않고 해당 화면으로 안내만 한다. 보도자료도 결제·예약 확정·로그인·본인 인증은 최종 승인을 거친다고 밝혔다. 맡기는 범위는 <a href="/posts/ai-agent-approval-delegation-rules/">AI 에이전트 승인 설정 3단 기준</a>에 따로 정리했다.</p>
+<h2 id="크리스마스-초대-이벤트는-오늘-24일-까지">크리스마스 초대 이벤트는 오늘(24일)까지</h2>
+<p>12월 21일 오전 10시부터 <strong>24일까지</strong>, 앱 안 팝업이나 &#x27;친구&#x27; 탭 배너에서 한다. 초대 링크로 친구가 앱 설치 후 프로필 저장까지 마치면 나와 친구 모두 <strong>네이버페이 2천 포인트</strong>를 받는다. 1인당 최대 10명, 최대 <strong>2만 포인트</strong>다. 25일(금) 오전 버드에 로그인한 네이버 ID로 일괄 적립되고, 포인트가 소진되면 조기 종료된다.</p>
+<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
+<p><strong>Q. 초대 링크 없이도 쓰나?</strong> 쓴다. 대기 명단에서 기다리면 되고, 초대 링크가 있으면 더 먼저 들어간다.</p>
+<p><strong>Q. 하루 사용량은 자정에 초기화되나?</strong> 아니다. <strong>매일 오전 4시</strong>다. 오전 3시 50분에 다 썼다면 10분 뒤에 채워진다.</p>
+<p><strong>Q. [대기 취소]를 누르면?</strong> 명단에서 빠지고, 다시 대기하면 맨 뒤부터다. 초대 링크 대기에는 취소 버튼이 없다.</p>
+<h2 id="내가-쓸-기준">내가 쓸 기준</h2>
+<p>지인에게 초대 링크부터 부탁하려 한다. 초대가 없으면 알림을 켜 두고 기다리면 되는데, 24시간 시한이 있으니 알림을 꺼 두진 않으려 한다. 돈이 움직이는 일은 내가 따로 확인한다. 카카오 하츠와 비교는 <a href="/posts/kakao-hearts-ai-agent-pre-registration-cbt/">카카오 하츠 사전신청 방법</a>에 적어 뒀다.</p>
+<p>출처</p>
+<ul><li><a href="https://www.navercorp.com/media/pressReleasesDetail?seq=10035002">보도자료 12.16</a></li><li><a href="https://www.navercorp.com/media/pressReleasesDetail?seq=10035015">보도자료 12.21</a></li><li><a href="https://help.naver.com/service/30057/contents/25854?lang=ko">고객센터: 대기·입장 순서</a></li><li><a href="https://help.naver.com/service/30057/contents/25855?lang=ko">고객센터: 초대 링크</a></li><li><a href="https://help.naver.com/service/30057/contents/25856?lang=ko">고객센터: 입장 알림 후 24시간</a></li><li><a href="https://help.naver.com/service/30057/contents/25863?lang=ko">고객센터: 사용량 제한</a></li><li><a href="https://help.naver.com/service/30057/contents/25865?lang=ko">고객센터: 초기화 쿠폰</a></li><li><a href="https://help.naver.com/service/30057/contents/25871?lang=ko">고객센터: 결제·메일 확인</a></li><li><a href="https://help.naver.com/service/30057/contents/25922?lang=ko">고객센터: 이벤트 포인트</a></li><li><a href="https://help.naver.com/service/30057/contents/25862?lang=ko">고객센터: 이용 요금</a></li><li><a href="https://apps.apple.com/kr/app/id6838129845">앱스토어: 버드</a></li></ul>]]></content:encoded>
+  </item>
   <item>
     <title>카카오 하츠 사전신청 방법, 29일 CBT 카톡 AI 에이전트 기능 정리</title>
     <link>https://gunship93.github.io/posts/kakao-hearts-ai-agent-pre-registration-cbt/</link>
