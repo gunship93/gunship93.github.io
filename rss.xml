@@ -6,7 +6,42 @@
   <description>AI 도구와 업무 자동화를 실제 업무에 붙여 본 과정을 숫자와 함께 적습니다. 잘 된 것보다 안 된 이유를 자세히.</description>
   <language>ko</language>
   <atom:link href="https://gunship93.github.io/rss.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Thu, 24 Dec 2026 20:30:00 +0900</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 20:30:00 +0900</lastBuildDate>
+  <item>
+    <title>챗GPT 사운드 생성 사용법, 효과음·배경음악 겹쳐 넣는 조건과 한도</title>
+    <link>https://gunship93.github.io/posts/chatgpt-sound-generation-how-to-use-layering/</link>
+    <guid isPermaLink="true">https://gunship93.github.io/posts/chatgpt-sound-generation-how-to-use-layering/</guid>
+    <pubDate>Fri, 25 Dec 2026 20:30:00 +0900</pubDate>
+    <category>AI리뷰</category>
+    <description>오픈AI가 12월 23일 챗GPT와 코덱스에 사운드 생성 기능을 넣었습니다. 효과음·환경음·가사 없는 연주곡·합성 음성을 말로 만들고 한 장면에 겹쳐 쌓습니다. 유료 요금제(Go 이상)의 웹·데스크톱에서 Work 모드와 높은 추론이 필요하고, 무료 요금제·Instant·API는 빠집니다. 노래와 목소리 복제는 막혀 있고 만든 소리에는 SynthID 워터마크가 들어갑니다.</description>
+    <content:encoded><![CDATA[<p>어제 밤 30초짜리 릴스를 편집하며 빗소리 하나를 찾느라 효과음 사이트를 세 군데나 돌았다. <strong>챗GPT 사운드 생성</strong> 기능이 12월 23일(현지 시간) 챗GPT와 코덱스에 들어온 걸 아침에야 봤다. 효과음, 환경음, 가사 없는 연주곡, 합성 음성을 글로 시켜 만들고 한 장면에 겹쳐 쌓는 기능이다. 조건이 꽤 붙어 있어서 공식 도움말과 시스템 카드부터 읽었다.</p>
+<h2 id="챗gpt-사운드-생성-사용법-work-모드에서-추론을-올린다">챗GPT 사운드 생성 사용법 — Work 모드에서 추론을 올린다</h2>
+<p>공식 도움말 기준으로 사운드 생성은 <strong>전 세계 모든 유료 요금제</strong>에서 <strong>웹과 데스크톱</strong>으로 열려 있다. 대상 계정에는 기본으로 켜져 있고 사용 한도가 붙는다. 챗GPT 안에서는 <strong>Work 모드에서 추론 수준을 높여</strong> 써야 하고 <strong>Instant에서는 안 된다</strong>. 지금은 <strong>API로도 쓸 수 없다</strong>.</p>
+<ol><li>유료 요금제(Go 이상) 계정으로 웹이나 데스크톱 앱을 연다.</li><li>메시지 상자의 모델 이름을 눌러 슬라이더를 연다. Chat과 Work 탭이 따로 보이면 Work 탭에서 먼저 고른다.</li><li>슬라이더를 Instant에서 오른쪽으로 올려 <strong>중간 추론 이상</strong>을 고른다.</li><li>만들 장면과 원하는 소리, 그 소리가 나올 시점을 한 문장으로 적는다.</li><li>결과를 듣고 바꿀 부분만 말로 다시 요청한다.</li></ol>
+<p>처음 만든 소리가 마음에 안 들면 다시 쓸 필요가 없다. &quot;빗소리는 조금 더 작게 하고 천둥소리는 2초 늦춰 줘&quot;처럼 바꿀 부분만 짚으면 된다. 도움말이 든 예시도 같은 구조다. &quot;장면 내내 잔잔한 빗소리가 들리게 하고 하늘이 번쩍일 때 천둥소리를 한 번 넣어 줘.&quot;</p>
+<p><img src="/assets/images/chatgpt-sound-generation-work-slider.webp" alt="채팅 입력창 안 추론 슬라이더가 오른쪽 스피커 쪽으로 움직이고 위에 토글 스위치가 놓인 모습을 그린 일러스트" loading="lazy" decoding="async"></p>
+<h2 id="소리-네-겹-효과음-환경음-연주곡-음성으로-나눠-적는다">소리 네 겹 — 효과음·환경음·연주곡·음성으로 나눠 적는다</h2>
+<p>한 장면에 쌓을 수 있는 소리는 네 가지다. 효과음은 특정 순간에, 환경음은 장면 전체에 깔리고, 연주곡은 악기·분위기·타이밍을 설명해 만들며, 음성은 대본을 합성 음성으로 읽는다. 오픈AI의 사운드 시스템 카드는 이 모델이 <strong>사용자가 준 대본을 읽는 음성 합성</strong>에 가깝고, 대본 없이는 음성을 안정적으로 만들지 못한다고 밝혔다.</p>
+<div class="table-wrap"><table><thead><tr><th>되는 것</th><th>안 되는 것</th></tr></thead><tbody><tr><td>효과음·환경음</td><td>노래 한 곡, 가사, 노랫소리</td></tr><tr><td>가사 없는 연주곡(악기·분위기·시점 설명)</td><td>특정 가수·아티스트 스타일 흉내</td></tr><tr><td>대본을 읽는 합성 음성 대사·내레이션</td><td>목소리 복제</td></tr><tr><td>여러 소리를 겹치고 음량·시점 조정</td><td>올린 녹음 편집, 잡음 제거, 참고 음원</td></tr></tbody></table></div>
+<h3 id="소리-요청-전-체크리스트">소리 요청 전 체크리스트</h3>
+<ul><li>장면 길이와 분위기를 한 줄로 먼저 적기</li><li>환경음은 &quot;장면 전체에&quot; 붙여서</li><li>효과음은 &quot;하늘이 번쩍일 때&quot;처럼 시점과 함께</li><li>연주곡은 악기·분위기·템포로. 가수 이름은 쓰지 않기</li><li>내레이션은 대본을 먼저 한 글자씩</li></ul>
+<p>오픈AI 개발자 커뮤니티 공지에서는 장면을 보고 들을 수 있는 <strong>GPT-6.3 아스트라</strong>와 함께 쓸 때 화면 움직임에 소리 시점을 맞추는 데 특히 강하다고 한다.</p>
+<h2 id="무료-요금제-instant-api는-빠진다-조건-비교표">무료 요금제·Instant·API는 빠진다 — 조건 비교표</h2>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>사운드 생성</th></tr></thead><tbody><tr><td>챗GPT 웹·데스크톱 유료(Go 이상)</td><td>가능, Work 모드에서 높은 추론</td></tr><tr><td>무료 요금제</td><td>불가</td></tr><tr><td>Instant 모드</td><td>불가</td></tr><tr><td>Codex</td><td>가능</td></tr><tr><td>API</td><td>아직 불가</td></tr><tr><td>관리형 워크스페이스</td><td>관리자가 막을 수 있음</td></tr></tbody></table></div>
+<p>사용 한도가 적용된다고만 적혀 있고, 클립 길이나 생성 횟수는 공개되지 않았다. 상위 추론을 쓰는 작업은 포함된 사용량에서 차감된다. 지난주에 정리한 <a href="/posts/chatgpt-skydive-windows-guide/">챗GPT 스카이다이브 윈도우 사용법</a>처럼 플랜마다 조건이 갈린다. 반대로 클로드는 무료 기본 모델을 소넷 5.6으로 올렸으니(<a href="/posts/claude-opus-sonnet-5-6-free-plan-usage-reset/">클로드 소넷 5.6 무료 기본 모델</a>), 무료로 소리를 만들어 보려는 쪽에는 아직 답이 없다.</p>
+<h2 id="소리가-안-들릴-때와-synthid-워터마크">소리가 안 들릴 때와 SynthID 워터마크</h2>
+<p><img src="/assets/images/chatgpt-sound-generation-layers-check.webp" alt="비·음악·천둥·대사 네 겹의 오디오 트랙 카드와 체크리스트, 목소리 복제 금지 표시를 그린 일러스트" loading="lazy" decoding="async"></p>
+<p>재생했는데 조용하면 새 프롬프트를 쓰기 전에 순서대로 확인한다. 도움말은 원하는 소리를 하나 더 구체적으로 요청한 뒤 음량을 켜고 <strong>최신 버전</strong>을 재생해 보라고 안내한다. 관리형 워크스페이스라면 관리자가 기능을 꺼 뒀을 수 있고, 무료 요금제나 Instant로 대화 중이었는지도 본다.</p>
+<p>만들어진 소리에는 구글 딥마인드의 <strong>SynthID 워터마크</strong>가 들리지 않게 들어간다. 아주 짧거나 다른 소리와 섞이면 찾기 어려울 수 있고, 공개 검증 도구로 확인할 수 있다. 생성 전에는 요청과 대본을, 전달 전에는 만들어진 소리를 두 단계로 검사해 은행 직원을 사칭해 인증번호를 빼내는 대본, 말투로 뜻을 바꾸는 요청, 폭력적인 효과음을 막는다.</p>
+<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
+<p><strong>Q. 무료 요금제도 쓸 수 있나?</strong> 아니다. 유료 요금제 Go 이상의 웹·데스크톱에서 된다. 무료 요금제와 Instant, API는 빠진다.</p>
+<p><strong>Q. 가사 있는 노래도 만들어 주나?</strong> 아니다. 가사 없는 연주곡만 된다. 가사, 노랫소리, 특정 가수 스타일은 안 된다.</p>
+<p><strong>Q. 올린 녹음에서 잡음만 지울 수 있나?</strong> 안 된다. 사운드 생성은 텍스트로 새 소리를 만드는 기능이라 오디오 입력을 받지 않는다.</p>
+<h2 id="내가-쓸-기준">내가 쓸 기준</h2>
+<p>릴스나 쇼츠에 깔 빗소리, 천둥, 문 여는 소리 정도는 대화창에서 끝낼 수 있겠다. 환경음을 먼저 한 겹 깔고 그 위에 효과음과 연주곡을 하나씩 얹어 비교해 볼 생각이다. 나레이션은 대본을 먼저 쓰고 맡긴다. 노래나 내 목소리를 흉내 내는 일은 기대하지 않는다. 무료 계정이라 당장은 못 써 보고, 유료로 올릴 때 다시 열어 볼 생각이다.</p>
+<p>출처</p>
+<ul><li><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">ChatGPT 릴리스 노트 12.23</a></li><li><a href="https://help.openai.com/ko-kr/articles/20001764-generating-sound-in-chatgpt-and-codex">사운드 생성 도움말(한국어)</a></li><li><a href="https://deploymentsafety.openai.com/sound">Sound System Card</a></li><li><a href="https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt">Chat과 Work 통합 도움말</a></li><li><a href="https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt">모델·추론 단계 고르기</a></li><li><a href="https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015">OpenAI 개발자 커뮤니티 공지</a></li><li><a href="https://deepmind.google/models/synthid/">SynthID</a></li></ul>]]></content:encoded>
+  </item>
   <item>
     <title>네이버 버드 사용법, 만 19세 본인인증·초대 링크 대기·하루 한도 정리</title>
     <link>https://gunship93.github.io/posts/naver-bird-how-to-use-invite-waitlist-limit/</link>
