@@ -6,7 +6,39 @@
   <description>AI 도구와 업무 자동화를 실제 업무에 붙여 본 과정을 숫자와 함께 적습니다. 잘 된 것보다 안 된 이유를 자세히.</description>
   <language>ko</language>
   <atom:link href="https://gunship93.github.io/rss.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Thu, 31 Dec 2026 20:30:00 +0900</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 20:30:00 +0900</lastBuildDate>
+  <item>
+    <title>노션 무료·플러스·비즈니스 요금제 차이 — 블록·512MB 제한과 삭제해도 안 풀리는 주의점</title>
+    <link>https://gunship93.github.io/posts/notion-free-plus-business-pricing-block-limit-guide/</link>
+    <guid isPermaLink="true">https://gunship93.github.io/posts/notion-free-plus-business-pricing-block-limit-guide/</guid>
+    <pubDate>Fri, 01 Jan 2027 20:30:00 +0900</pubDate>
+    <category>생산성</category>
+    <description>노션 무료 요금제는 혼자 쓰면 5,000블록, 멤버가 2명 이상이면 1,000블록이고 파일은 총 512MB·파일당 5MB까지입니다. 플러스는 1인당 연 $10(월 $12), 비즈니스는 연 $20(월 $24)이고 블록 제한이 없어집니다. 한도에 걸린 뒤 블록을 지워도 숫자가 줄지 않는 이유까지 공식 도움말 기준으로 정리했습니다.</description>
+    <content:encoded><![CDATA[<p>노션 무료 요금제는 혼자 쓰면 <strong>5,000블록</strong>, 멤버가 2명 이상이면 <strong>1,000블록</strong>까지다. 파일은 워크스페이스 전체 <strong>512MB</strong>, 파일 하나 <strong>5MB</strong>가 한도다. 플러스는 1인당 연 <strong>$10</strong>(월 $12), 비즈니스는 연 <strong>$20</strong>(월 $24)이고 블록 제한이 사라진다.</p>
+<h2 id="노션-무료-플러스-비즈니스-요금제-비교">노션 무료·플러스·비즈니스 요금제 비교</h2>
+<p>2027년 1월 1일 노션 공식 요금 페이지와 도움말 기준이다. 원화는 2026년 11월 한국 요금 페이지 기준으로 적었다.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>무료</th><th>플러스</th><th>비즈니스</th></tr></thead><tbody><tr><td>가격(1인당)</td><td>$0</td><td>연 $10 / 월 $12</td><td>연 $20 / 월 $24</td></tr><tr><td>원화(2026년 11월)</td><td>0원</td><td>연 14,000원 / 월 16,800원</td><td>연 30,000원 / 월 36,000원</td></tr><tr><td>블록</td><td>혼자 5,000 / 2명 이상 1,000</td><td>무제한</td><td>무제한</td></tr><tr><td>파일</td><td>총 512MB, 파일당 5MB</td><td>256GB, 파일당 5GB</td><td>512GB, 파일당 5GB</td></tr><tr><td>게스트</td><td>10명</td><td>100명</td><td>250명</td></tr><tr><td>버전 기록</td><td>7일</td><td>30일</td><td>90일</td></tr><tr><td>Notion AI</td><td>제한된 체험판</td><td>제한된 체험판</td><td>좌석당 Standard 1,500·Select 500크레딧/월</td></tr></tbody></table></div>
+<p>학생과 교원은 학교 이메일로 가입하면 플러스 요금제를 무료로 쓴다. 멤버 1명까지이고 게스트, 버전 기록, 파일 업로드 한도가 무료보다 넉넉해진다.</p>
+<h2 id="블록-한도-지워도-안-줄어드는-이유">블록 한도, 지워도 안 줄어드는 이유</h2>
+<p>얼마 전 회의록 템플릿을 무료 워크스페이스에 정리하다 1,000블록 근처에서 막혔다. 급한 마음에 페이지를 지우고 휴지통을 비웠는데 블록 수는 그대로였다.</p>
+<p><img src="/assets/images/notion-block-limit-jar-metaphor.webp" alt="블록이 가득 찬 유리병과 넘쳐 흐르는 블록, 그 옆에 열쇠와 휴지통, 내려가지 않는 화살표가 놓인 일러스트" loading="lazy" decoding="async"></p>
+<blockquote><p><strong>꼭 확인</strong>: 블록 한도는 가입한 뒤 워크스페이스에서 만든 콘텐츠 양으로 계산한다. <strong>삭제하거나 휴지통을 비워도 블록 수가 줄지 않아</strong> 새 블록을 다시 못 만든다. Notion을 열지 않아도 API·MCP 같은 연결 도구로 넣은 내용도 똑같이 포함된다.</p></blockquote>
+<p>한도에 닿으면 <strong>3일의 유예 기간</strong>이 자동으로 붙는다. 그동안 업그레이드할지 결정하면 된다.</p>
+<p>유예가 끝나도 기존 페이지는 계속 읽고 편집하고 이동·내보내기·삭제할 수 있다. 다만 <strong>새 블록은 추가할 수 없다</strong>. 남은 블록 수는 설정 → 요금제 업그레이드에서 확인한다.</p>
+<h2 id="1인-무료-5-000블록-멤버가-두-명이면-1-000블록">1인 무료 5,000블록, 멤버가 두 명이면 1,000블록</h2>
+<p>2026년 11월 23일 이후 새로 만든 무료 워크스페이스는 혼자 쓰면 <strong>5,000블록</strong>, 멤버가 2명 이상이면 <strong>1,000블록</strong>까지만 쓸 수 있다. 요금제 페이지 FAQ에는 아직 &#x27;개인 사용자는 블록 무제한&#x27;이라는 문구가 남아 있지만, 도움말의 다운그레이드 안내와 새 무료 워크스페이스 기준이 더 최근이다.</p>
+<p><img src="/assets/images/notion-solo-vs-team-workspace.webp" alt="넓은 책상에서 혼자 일하는 사람과, 좁은 탁자에 셋이 둘러앉아 블록이 빽빽한 두 장면을 나눈 일러스트" loading="lazy" decoding="async"></p>
+<blockquote><p><strong>꼭 확인</strong>: 회의록을 같이 쓸 사람 한 명만 멤버로 초대해도 무료 한도가 <strong>5,000블록에서 1,000블록으로</strong> 뚝 떨어진다. 유료에서 무료로 내리면 게스트가 10명을 넘을 때 <strong>초과분이 제거</strong>되고, 파일 용량이 512MB를 넘으면 새 업로드가 멈춘다. 다운그레이드 전에 제거될 인원을 미리 보여 준다.</p></blockquote>
+<h2 id="업그레이드가-필요한지-판단하는-체크리스트">업그레이드가 필요한지 판단하는 체크리스트</h2>
+<ul><li>혼자 쓰는 무료 워크스페이스가 <strong>5,000블록</strong>을 넘기 시작했다</li><li>다른 멤버와 같이 쓰는데 <strong>1,000블록</strong>에 가까워졌다</li><li>업로드한 파일 총합이 <strong>512MB</strong>를 넘거나 5MB가 넘는 첨부가 필요하다</li><li>버전 기록 7일을 넘긴 시점으로 되돌려야 하거나 Notion AI가 업무에 필요하다</li></ul>
+<p>하나라도 걸리면 플러스나 비즈니스를 보면 된다. 자동화 툴의 무료 한도와 비교해 보려면 <a href="/posts/zapier-make-n8n-ifttt-free-limit-comparison/">Zapier·Make·n8n·IFTTT 무료 한도 비교</a>를, 다른 AI 요금제와 나란히 놓고 보려면 <a href="/posts/chatgpt-free-go-plus-pro-pricing-limits-comparison/">ChatGPT 무료·Go·Plus·Pro 요금제 차이</a>를 참고하면 된다.</p>
+<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
+<p><strong>Q. 노션 무료를 혼자 쓰는데 정말 5,000블록인가요?</strong> 2026년 11월 23일 이후 새로 만든 무료 워크스페이스 기준이다. 그 전에 만든 워크스페이스는 설정의 블록 사용량을 직접 확인하는 편이 안전하다.</p>
+<p><strong>Q. 블록을 지우면 한도가 다시 생기나요?</strong> 아니다. 만든 양을 기준으로 세기 때문에 삭제나 휴지통 비우기로는 줄지 않는다. 새 워크스페이스로 옮기거나 유료 요금제로 올려야 한다.</p>
+<p><strong>Q. 플러스와 비즈니스 중 뭘 골라야 하나요?</strong> 혼자 쓴다면 플러스다. 비공개 팀스페이스와 SAML SSO, Notion 에이전트·커스텀 에이전트, 좌석당 AI 크레딧(Standard 1,500·Select 500)이 필요하면 비즈니스다.</p>
+<p>출처</p>
+<ul><li><a href="https://www.notion.com/ko/pricing">Notion — 요금제</a></li><li><a href="https://www.notion.com/ko/help/understanding-block-usage">Notion — 블록 사용 이해하기</a></li><li><a href="https://www.notion.com/ko/help/plan-downgrade">Notion — 요금제를 다운그레이드하면 어떻게 되나요?</a></li><li><a href="https://weniversity.co.kr/book/essentials-notion/chapter01/01-2/">위니버시티 — 노션 소개(2026년 11월 기준)</a></li></ul>]]></content:encoded>
+  </item>
   <item>
     <title>구글 시트 앱스 스크립트 자동화 설정법 — 트리거·속도 최적화·실수 5가지</title>
     <link>https://gunship93.github.io/posts/google-sheets-apps-script-automation-guide/</link>
